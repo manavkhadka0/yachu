@@ -32,9 +32,9 @@ export function AuthorSelector({
   label = "Author",
 }: AuthorSelectorProps) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{label}</CardTitle>
+    <Card className="border-0 shadow-none bg-white rounded-xl p-2">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-lg font-semibold">{label}</CardTitle>
       </CardHeader>
       <CardContent>
         <FormField

@@ -91,10 +91,10 @@ export function TagSelector({
   };
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="border-0 shadow-none bg-white rounded-xl p-2">
+      <CardHeader className="pb-4">
         <div className="flex items-center justify-between">
-          <CardTitle>{label}</CardTitle>
+          <CardTitle className="text-lg font-semibold">{label}</CardTitle>
           {onCreateTag && (
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>

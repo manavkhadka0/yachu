@@ -1,18 +1,89 @@
 import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
+import Link from "next/link";
 import { getPublicBlogs } from "@/lib/public-blogs";
 import { BlogCard } from "@/components/blog/blog-card";
+
 export const revalidate = 3600;
-export const metadata: Metadata = pageMetadata(
-  "Yachu Blog: Hair Fall, Dandruff and Hair Care Tips",
-  "Practical hair care from Yachu: hair fall, dandruff, hair growth, winter and summer routines, and how to get the most from hair oil.",
-  "/blog",
-);
-export default async function BlogPage() {
+const PAGE_SIZE = 16;
+
+type Props = {
+  searchParams: Promise<{ page?: string }>;
+};
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { page } = await searchParams;
+  const currentPage = Math.max(1, Number(page) || 1);
+  const title =
+    currentPage > 1
+      ? `Yachu Blog: Hair Fall, Dandruff and Hair Care Tips - Page ${currentPage}`
+      : "Yachu Blog: Hair Fall, Dandruff and Hair Care Tips";
+  const description =
+    "Practical hair care from Yachu: hair fall, dandruff, hair growth, winter and summer routines, and how to get the most from hair oil.";
+  const path = currentPage > 1 ? `/blog?page=${currentPage}` : "/blog";
+
+  return pageMetadata(title, description, path);
+}
+
+export default async function BlogPage({ searchParams }: Props) {
+  const { page } = await searchParams;
   const posts = await getPublicBlogs();
-  return <section className="mx-auto max-w-7xl px-6 py-16">
-    <h1 className="text-4xl text-forest md:text-6xl">Our blog</h1>
-    <p className="mt-4">Hair care guides, ingredients and news from Yachu.</p>
-    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{posts.map(post => <BlogCard key={post.slug} blog={post} />)}</div>
-  </section>;
+  const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+  const currentPage = Math.min(totalPages, Math.max(1, Number(page) || 1));
+  const paginatedPosts = posts.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+
+  const pageHref = (p: number) => (p <= 1 ? "/blog" : `/blog?page=${p}`);
+
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-16">
+      <h1 className="text-4xl text-forest md:text-6xl">Our blog</h1>
+      <p className="mt-4">Hair care guides, ingredients and news from Yachu.</p>
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {paginatedPosts.map((post) => (
+          <BlogCard key={post.slug} blog={post} />
+        ))}
+      </div>
+
+      {totalPages > 1 && (
+        <nav
+          aria-label="Blog pagination"
+          className="mt-12 flex flex-wrap items-center justify-center gap-2"
+        >
+          {currentPage > 1 && (
+            <Link
+              href={pageHref(currentPage - 1)}
+              className="rounded-md border px-3 py-2 text-sm hover:bg-muted"
+            >
+              Previous
+            </Link>
+          )}
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+            <Link
+              key={p}
+              href={pageHref(p)}
+              aria-current={p === currentPage ? "page" : undefined}
+              className={`rounded-md border px-3 py-2 text-sm ${
+                p === currentPage
+                  ? "border-forest bg-forest text-white"
+                  : "hover:bg-muted"
+              }`}
+            >
+              {p}
+            </Link>
+          ))}
+          {currentPage < totalPages && (
+            <Link
+              href={pageHref(currentPage + 1)}
+              className="rounded-md border px-3 py-2 text-sm hover:bg-muted"
+            >
+              Next
+            </Link>
+          )}
+        </nav>
+      )}
+    </section>
+  );
 }

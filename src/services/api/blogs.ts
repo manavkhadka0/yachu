@@ -172,11 +172,7 @@ class BlogAPI {
   }
 
   async getAuthors(): Promise<TAuthor[]> {
-    const url = new URL(`${BASE_API_URL}/authors/`);
-    if (franchise) {
-      url.searchParams.append("franchise", franchise);
-    }
-    const response = await fetch(url.toString());
+    const response = await fetch(`${BASE_API_URL}/authors/`);
     if (!response.ok) throw new Error("Failed to fetch authors");
     const data = await response.json();
     return data;

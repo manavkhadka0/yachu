@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { ChevronLeft, Loader2, Plus } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,8 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
   const router = useRouter();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [dataLoaded, setDataLoaded] = useState(false);
+  const [showCategory, setShowCategory] = useState(mode === "edit");
+  const [showTags, setShowTags] = useState(mode === "edit");
 
   const { data: categories, isLoading: categoriesLoading } =
     useBlogCategories();
@@ -239,74 +241,121 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
   }
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen bg-white">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Main Content */}
-            <div className="lg:col-span-2 space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Content</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <TitleField control={form.control} />
-                  <ContentField control={form.control} />
-                  <ReadingDurationField control={form.control} />
-                </CardContent>
-              </Card>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          {/* Top Header */}
+          <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 md:px-8 py-3.5 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => router.back()}
+              className="flex items-center gap-2 text-sm font-semibold text-gray-900 hover:text-gray-600 transition-colors"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span>{mode === "create" ? "Add New Blog" : "Edit Blog"}</span>
+            </button>
 
-              {/* Thumbnail Image */}
-              <Card>
-                <CardHeader>
-                  <CardTitle>Featured Image</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
+            <div className="flex items-center gap-2.5">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => router.back()}
+                disabled={isSubmitting}
+                className="bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg px-4"
+              >
+                Discard
+              </Button>
+              <Button
+                type="submit"
+                size="sm"
+                disabled={isSubmitting}
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-lg px-4"
+              >
+                {isSubmitting && (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                )}
+                Save Changes
+              </Button>
+            </div>
+          </div>
+
+          {/* Main Content */}
+          <div className="max-w-7xl mx-auto px-4 md:px-8 py-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* Left Column: Title, Content, Featured Image */}
+              <div className="lg:col-span-2 space-y-6">
+                <TitleField control={form.control} />
+                <ContentField control={form.control} />
+
+                <div className="pt-2 space-y-4">
                   <ThumbnailImageField
                     control={form.control}
                     imagePreview={imagePreview}
                     onImageChange={handleImageChange}
                   />
                   <AltDescriptionField control={form.control} />
-                </CardContent>
-              </Card>
-            </div>
+                </div>
+              </div>
 
-            {/* Sidebar */}
-            <div className="space-y-6">
-              <AuthorSelector
-                authors={authors}
-                control={form.control}
-                name="author"
-                label="Author"
-              />
+              {/* Right Column: Author, Reading Time, Category, Tags */}
+              <div className="space-y-4">
+                <div className="rounded-xl border border-gray-200/80 bg-white p-4 space-y-4">
+                  <AuthorSelector
+                    authors={authors}
+                    control={form.control}
+                    name="author"
+                    label="Author"
+                  />
+                  <ReadingDurationField control={form.control} />
+                </div>
 
-              <CategorySelector
-                categories={categories}
-                control={form.control}
-                name="category"
-                label="Category"
-              />
-
-              <TagSelector
-                tags={tags || []}
-                control={form.control}
-                name="tags"
-                label="Tags"
-                onCreateTag={handleCreateTag}
-              />
-
-              <div className="flex space-x-2">
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex-1"
-                >
-                  {isSubmitting && (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                {/* Quick Toggle Pills */}
+                <div className="flex flex-wrap gap-2">
+                  {!showCategory && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowCategory(true)}
+                      className="rounded-full border-gray-200 text-gray-700 hover:bg-gray-50 gap-1.5"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      Add Category
+                    </Button>
                   )}
-                  {mode === "create" ? "Create Post" : "Update Post"}
-                </Button>
+                  {!showTags && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowTags(true)}
+                      className="rounded-full border-gray-200 text-gray-700 hover:bg-gray-50 gap-1.5"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      Add Tags
+                    </Button>
+                  )}
+                </div>
+
+                {showCategory && (
+                  <CategorySelector
+                    categories={categories}
+                    control={form.control}
+                    name="category"
+                    label="Category"
+                  />
+                )}
+
+                {showTags && (
+                  <TagSelector
+                    tags={tags || []}
+                    control={form.control}
+                    name="tags"
+                    label="Tags"
+                    onCreateTag={handleCreateTag}
+                  />
+                )}
               </div>
             </div>
           </div>
