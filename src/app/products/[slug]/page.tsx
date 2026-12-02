@@ -21,13 +21,19 @@ const getProduct = cache(async (slug: string) => {
 export async function generateStaticParams() {
   return (await productsApi.getProducts()).map(product => ({ slug: product.slug }));
 }
+// Admin copy may contain pasted line breaks, including inside hyphenated words.
+function normalizeMetadata(value?: string | null) {
+  return value?.replace(/-[ \t]*[\r\n]+\s*/g, "-").replace(/\s+/g, " ").trim();
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProduct(slug);
-  const title = `${product.title} | Yachu Nepal`;
-  const description = `Buy ${product.title} for Rs. ${getItemUnitPrice(product, 1).toLocaleString("en-US")} in Nepal. View product details and order online with cash on delivery.`.slice(0, 160);
+  const title = normalizeMetadata(product.meta_title) || `${product.title} | Yachu Nepal`;
+  const description = normalizeMetadata(product.meta_description) || `Buy ${product.title} for Rs. ${getItemUnitPrice(product, 1).toLocaleString("en-US")} in Nepal. View product details and order online with cash on delivery.`.slice(0, 160);
   return { title, description, alternates: { canonical: `/products/${product.slug}` },
-    openGraph: { title, description, url: `${SITE_URL}/products/${product.slug}`, images: [getImageUrl(product.image1)] } };
+    openGraph: { title, description, url: `${SITE_URL}/products/${product.slug}`, images: [getImageUrl(product.image1)] },
+    twitter: { card: "summary_large_image", title, description, images: [getImageUrl(product.image1)] } };
 }
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;

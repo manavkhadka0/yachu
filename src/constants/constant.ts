@@ -56,6 +56,7 @@ export const YACHU_LOCATIONS: { label: string; slug: string }[] = [
   { label: "Pokhara", slug: "pokhara" },
   { label: "Biratnagar", slug: "biratnagar" },
   { label: "Jhamsikhel", slug: "jhamsikhel" },
+  { label: "Sankhamul", slug: "sankhamul" },
 ];
 
 // India locations – external SEO backlinks to yachu.in
