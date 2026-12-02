@@ -15,7 +15,7 @@ export default function ReviewsPage() {
       whatsappText="Hi, I read the Yachu Hair Oil reviews and want to order"
       images={[
         {
-          src: "/yachuoil.webp",
+          src: "/yachu-hair-oil-bottle.png",
           alt: "Original Yachu Hair Oil 100ml bottle",
           caption: "Original Yachu Hair Oil 100ml bottle",
         },

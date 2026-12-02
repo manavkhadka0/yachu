@@ -28,15 +28,24 @@ const CATEGORIES_LINKS = [
   { name: "For Dandruff", href: "/products/dandruff-case-250-ml" },
   { name: "For Hairfall", href: "/products/hairfall-case-250-ml" },
   { name: "For Baldness", href: "/products/baldness-case-250-ml" },
+  { name: "Hair Fall Control Oil", href: "/hair-oil-for-hairfall" },
+  { name: "Hair Growth Oil", href: "/hair-growth-oil" },
+  { name: "Hair Oil for Dandruff", href: "/hair-oil-for-dandruff" },
+  { name: "Nepali Hair Oil", href: "/nepali-hair-oil" },
 ];
 
 const SUPPORT_LINKS = [
+  { name: "Customer Reviews", href: "/reviews" },
+  { name: "Hair Oil Price in Nepal", href: "/hair-oil-price-in-nepal" },
+  { name: "Original Yachu Hair Oil", href: "/original-yachu-hair-oil" },
+  { name: "How to Order", href: "/how-to-order" },
+  { name: "All Outlets", href: "/locations" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "Blog", href: "/blog" },
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Refund Policy", href: "/refund-policy" },
   { name: "Shipping Policy", href: "/shipping-policy" },
   { name: "Terms of Service", href: "/terms" },
-  { name: "Gallery", href: "/gallery" },
-  { name: "Blog", href: "/blog" },
 ];
 
 const FOOTER_LOCATION_LINKS = [

@@ -15,7 +15,7 @@ export default function HowToOrderPage() {
       whatsappText="Hi, I would like to order Yachu Hair Oil"
       images={[
         {
-          src: "/yachuoil.webp",
+          src: "/yachu-hair-oil-bottle.png",
           alt: "Yachu Hair Oil 100ml ready for delivery",
           caption: "Fast delivery across Nepal",
         },

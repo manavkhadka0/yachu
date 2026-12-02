@@ -15,7 +15,7 @@ export default function NepaliHairOilPage() {
       whatsappText="Hi, I want to order Yachu Nepali Hair Oil"
       images={[
         {
-          src: "/yachuoil.webp",
+          src: "/yachu-hair-oil-bottle.png",
           alt: "Yachu Nepali Hair Oil bottle",
           caption: "Made in Nepal with 33 Himalayan herbs",
         },

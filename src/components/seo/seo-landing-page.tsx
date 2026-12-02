@@ -44,8 +44,8 @@ export function SeoLandingPage({
   images,
   sections,
   reviews = [
-    "[ADD REAL REVIEW: Customer name, city, how long they used Yachu Hair Oil, and what changed.]",
-    "[ADD REAL REVIEW: Customer name, city, hair concern, and result after 4–8 weeks.]",
+    "\"Before applying Yachu Hair Oil, I had a serious hair loss problem. After using it regularly, my hair fall reduced and I now have nice, growing hair.\" — Garima Rokaha, Kalanki",
+    "\"I was worried about thinning and daily hair fall, but after a few weeks of oiling with Yachu, my hair feels stronger, healthier, and is growing nicely.\" — Rabina Thapa Magar, Kalanki",
   ],
   faqs,
   internalLinks,

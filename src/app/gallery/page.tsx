@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gallery" },
 };
 const images = [
-  { src: "/yachuoil.webp", alt: "Yachu hair oil bottle" },
+  { src: "/yachu-hair-oil-bottle.png", alt: "Yachu hair oil bottle" },
   { src: "/hairfall-bottle.png", alt: "Yachu Hairfall Case hair oil bottle" },
   { src: "/dandruff.png", alt: "Yachu Dandruff Case product" },
   { src: "/baldness.png", alt: "Yachu Baldness Case product" },

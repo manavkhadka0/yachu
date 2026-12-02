@@ -15,7 +15,7 @@ export default function HairGrowthPage() {
       whatsappText="Hi, I want to order Yachu Hair Oil for hair growth"
       images={[
         {
-          src: "/yachuoil.webp",
+          src: "/yachu-hair-oil-bottle.png",
           alt: "Yachu 33-Herb Hair Growth Oil in Nepal",
           caption: "Yachu 33-Herb Hair Oil",
         },

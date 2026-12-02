@@ -15,7 +15,7 @@ export default function HairOilPricePage() {
       whatsappText="Hi, I want to check Yachu Hair Oil price and combos"
       images={[
         {
-          src: "/yachuoil.webp",
+          src: "/yachu-hair-oil-bottle.png",
           alt: "Yachu Hair Oil 100ml bottle",
           caption: "Yachu Hair Oil 100ml — Rs. 799",
         },

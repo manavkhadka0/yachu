@@ -15,7 +15,7 @@ export default function OriginalYachuPage() {
       whatsappText="Hi, I want to verify or order original Yachu Hair Oil"
       images={[
         {
-          src: "/yachuoil.webp",
+          src: "/yachu-hair-oil-bottle.png",
           alt: "Original Yachu Hair Oil bottle",
           caption: "Check the seal, label print quality, and batch details",
         },

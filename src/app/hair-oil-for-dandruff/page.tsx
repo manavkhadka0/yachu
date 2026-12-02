@@ -20,7 +20,7 @@ export default function DandruffPage() {
           caption: "Herbal scalp care for dryness and flakes",
         },
         {
-          src: "/yachuoil.webp",
+          src: "/yachu-hair-oil-bottle.png",
           alt: "Yachu Hair Oil 100ml bottle",
           caption: "100ml bottle with 33 Nepali herbs",
         },
