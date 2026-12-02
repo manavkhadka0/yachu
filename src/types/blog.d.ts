@@ -30,6 +30,8 @@ export type TBlog = {
   category: TCategory;
   author: TAuthor;
   tags: TTag[];
+  meta_title?: string | null;
+  meta_description?: string | null;
 };
 
 export interface PaginatedBlogResponse {
@@ -57,6 +59,8 @@ export interface CreateBlogData {
   author: number; 
   tags: number[]; 
   is_published?: boolean;
+  meta_title?: string | null;
+  meta_description?: string | null;
 }
 
 export interface UpdateBlogData

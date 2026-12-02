@@ -8,7 +8,16 @@ import { ChevronLeft, Loader2, Plus } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Form } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { blogFormSchema, BlogFormValues } from "@/schemas/blog.schemas";
@@ -64,6 +73,8 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
       author: 0,
       tags: [],
       is_published: false,
+      meta_title: "",
+      meta_description: "",
     },
   });
 
@@ -82,8 +93,8 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
 
       const tagIds = Array.isArray(initialData.tags)
         ? initialData.tags.map((tag) =>
-            typeof tag === "object" ? tag.id : tag
-          )
+          typeof tag === "object" ? tag.id : tag
+        )
         : [];
 
       form.reset({
@@ -97,14 +108,15 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
         author: authorId || 0,
         tags: tagIds,
         is_published: initialData.is_published || false,
+        meta_title: initialData.meta_title || "",
+        meta_description: initialData.meta_description || "",
       });
 
       if (initialData.thumbnail_image) {
         const imageUrl = initialData.thumbnail_image.startsWith("http")
           ? initialData.thumbnail_image
-          : `${process.env.NEXT_PUBLIC_API_URL || ""}${
-              initialData.thumbnail_image
-            }`;
+          : `${process.env.NEXT_PUBLIC_API_URL || ""}${initialData.thumbnail_image
+          }`;
         setImagePreview(imageUrl);
       }
 
@@ -136,18 +148,10 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
   const handleImageChange = (file: File | null) => {
     if (file) {
       // Validate file before processing
-      const allowedTypes = [
-        "image/png",
-        "image/jpeg",
-        "image/jpg",
-        "image/webp",
-      ];
       const maxSize = 5 * 1024 * 1024; // 5MB
 
-      if (!allowedTypes.includes(file.type)) {
-        toast.error(
-          "Please select a valid image file (PNG, JPG, JPEG, or WEBP)"
-        );
+      if (!file.type.startsWith("image/")) {
+        toast.error("Please select a valid image file");
         return;
       }
 
@@ -187,6 +191,8 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
       author: values.author,
       tags: values.tags,
       is_published: values.is_published ?? false,
+      meta_title: values.meta_title || "",
+      meta_description: values.meta_description || "",
     };
   };
 
@@ -211,8 +217,7 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
     } catch (error) {
       console.error("Form submission error:", error);
       toast.error(
-        `Failed to ${
-          mode === "create" ? "create" : "update"
+        `Failed to ${mode === "create" ? "create" : "update"
         } blog post. Please try again.`
       );
     }
@@ -298,9 +303,9 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
                 </div>
               </div>
 
-              {/* Right Column: Author, Reading Time, Category, Tags */}
-              <div className="space-y-4">
-                <div className="rounded-xl border border-gray-200/80 bg-white p-4 space-y-4">
+              {/* Right Column: Author, Reading Time, Category, Tags, SEO */}
+              <div className="space-y-4 text-left">
+                <div className="rounded-xl border border-gray-200/80 bg-white p-4 space-y-4 text-left">
                   <AuthorSelector
                     authors={authors}
                     control={form.control}
@@ -311,7 +316,7 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
                 </div>
 
                 {/* Quick Toggle Pills */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center justify-start gap-2">
                   {!showCategory && (
                     <Button
                       type="button"
@@ -356,6 +361,45 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
                     onCreateTag={handleCreateTag}
                   />
                 )}
+
+                <div className="rounded-xl border border-gray-200/80 bg-white p-4 space-y-4 text-left">
+                  <FormField
+                    control={form.control}
+                    name="meta_title"
+                    render={({ field }) => (
+                      <FormItem className="text-left">
+                        <FormLabel>Meta Title</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="SEO meta title"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="meta_description"
+                    render={({ field }) => (
+                      <FormItem className="text-left">
+                        <FormLabel>Meta Description</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="SEO meta description"
+                            rows={3}
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
               </div>
             </div>
           </div>

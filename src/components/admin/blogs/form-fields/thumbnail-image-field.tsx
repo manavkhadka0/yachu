@@ -28,16 +28,10 @@ export function ThumbnailImageField({
 
     // Validate file type and size
     if (file) {
-      const allowedTypes = [
-        "image/png",
-        "image/jpeg",
-        "image/jpg",
-        "image/webp",
-      ];
       const maxSize = 5 * 1024 * 1024; // 5MB
 
-      if (!allowedTypes.includes(file.type)) {
-        alert("Please select a valid image file (PNG, JPG, JPEG, or WEBP)");
+      if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file");
         return;
       }
 
@@ -64,7 +58,12 @@ export function ThumbnailImageField({
                   {imagePreview ? (
                     <div className="relative w-full h-full">
                       <img
-                        src={getImageUrl(imagePreview)}
+                        src={
+                          imagePreview.startsWith("data:") ||
+                          imagePreview.startsWith("blob:")
+                            ? imagePreview
+                            : getImageUrl(imagePreview)
+                        }
                         alt="Preview"
                         className="object-cover rounded-lg w-full h-full"
                         onError={(e) => {
@@ -93,7 +92,7 @@ export function ThumbnailImageField({
                         or drag and drop
                       </p>
                       <p className="text-xs text-gray-500 dark:text-gray-400">
-                        PNG, JPG or WEBP (MAX. 5MB)
+                        All image formats supported (MAX. 5MB)
                       </p>
                     </div>
                   )}
@@ -101,7 +100,7 @@ export function ThumbnailImageField({
                     {...field}
                     type="file"
                     className="hidden"
-                    accept="image/png,image/jpeg,image/jpg,image/webp"
+                    accept="image/*"
                     onChange={handleFileChange}
                   />
                 </label>

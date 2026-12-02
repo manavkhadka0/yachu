@@ -32,23 +32,23 @@ export function AuthorSelector({
   label = "Author",
 }: AuthorSelectorProps) {
   return (
-    <Card className="border-0 shadow-none bg-white rounded-xl p-2">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-lg font-semibold">{label}</CardTitle>
+    <Card className="border-0 shadow-none bg-white rounded-xl p-0">
+      <CardHeader className="px-0 pt-0 pb-3">
+        <CardTitle className="text-lg font-semibold text-left">{label}</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-0 pb-0">
         <FormField
           control={control}
           name={name}
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="text-left">
               <FormLabel>Select Author</FormLabel>
               <Select
                 onValueChange={(value) => field.onChange(parseInt(value))}
                 value={field.value ? field.value.toString() : ""}
               >
                 <FormControl>
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full overflow-hidden">
                     <SelectValue placeholder="Choose an author" />
                   </SelectTrigger>
                 </FormControl>

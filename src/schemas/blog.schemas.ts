@@ -43,6 +43,16 @@ export const blogFormSchema = z.object({
   author: z.number().min(1, "Author is required"),
   tags: z.array(z.number()).min(1, "At least one tag is required"),
   is_published: z.boolean(),
+  meta_title: z
+    .string()
+    .max(160, "Meta title must be less than 160 characters")
+    .optional()
+    .or(z.literal("")),
+  meta_description: z
+    .string()
+    .max(320, "Meta description must be less than 320 characters")
+    .optional()
+    .or(z.literal("")),
 });
 
 export type BlogFormValues = z.infer<typeof blogFormSchema>;
