@@ -1,7 +1,11 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-export const metadata: Metadata = { title: "Yachu Gallery | Hair Oil & Ingredients", description: "Explore Yachu hair oil, our product range and botanical ingredients in the Yachu Nepal gallery.", alternates: { canonical: "/gallery" } };
+export const metadata: Metadata = {
+  title: "Yachu Hair Oil Photos: Bottle, Outlets and Results",
+  description: "Photos of Yachu Hair Oil bottles, packs, our outlets across Nepal and customer results. See what the original Yachu bottle looks like.",
+  alternates: { canonical: "/gallery" },
+};
 const images = [
   { src: "/yachuoil.webp", alt: "Yachu hair oil bottle" },
   { src: "/hairfall-bottle.png", alt: "Yachu Hairfall Case hair oil bottle" },
