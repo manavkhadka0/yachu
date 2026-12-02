@@ -19,7 +19,7 @@ export type VideoGallery = {
 };
 
 const getJson = async <T,>(path: string): Promise<T> => {
-  const res = await fetch(`${BASE_API_URL}${path}`);
+  const res = await fetch(`${BASE_API_URL}${path}`, { next: { revalidate: 3600 } });
   if (!res.ok) {
     throw new Error(`HTTP error! status: ${res.status}`);
   }

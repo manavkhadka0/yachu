@@ -35,6 +35,8 @@ const CATEGORIES_LINKS = [
 ];
 
 const SUPPORT_LINKS = [
+  { name: "Frequently Asked Questions", href: "/faq" },
+  { name: "Ordering from Abroad", href: "/order-from-abroad" },
   { name: "Customer Reviews", href: "/reviews" },
   { name: "Hair Oil Price in Nepal", href: "/hair-oil-price-in-nepal" },
   { name: "Original Yachu Hair Oil", href: "/original-yachu-hair-oil" },

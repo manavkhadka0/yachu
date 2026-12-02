@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getPublicBlogs } from "@/lib/public-blogs";
 import { BlogCard } from "@/components/blog/blog-card";
 
@@ -10,10 +11,16 @@ const PAGE_SIZE = 16;
 type Props = {
   searchParams: Promise<{ page?: string }>;
 };
+function parsePage(page?: string) {
+  if (page === undefined) return 1;
+  if (!/^[1-9]\d*$/.test(page) || !Number.isSafeInteger(Number(page))) notFound();
+  if (page === "1") permanentRedirect("/blog");
+  return Number(page);
+}
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { page } = await searchParams;
-  const currentPage = Math.max(1, Number(page) || 1);
+  const currentPage = parsePage(page);
   const title =
     currentPage > 1
       ? `Yachu Blog: Hair Fall, Dandruff and Hair Care Tips - Page ${currentPage}`
@@ -29,7 +36,8 @@ export default async function BlogPage({ searchParams }: Props) {
   const { page } = await searchParams;
   const posts = await getPublicBlogs();
   const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
-  const currentPage = Math.min(totalPages, Math.max(1, Number(page) || 1));
+  const currentPage = parsePage(page);
+  if (currentPage > totalPages) notFound();
   const paginatedPosts = posts.slice(
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE,

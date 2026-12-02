@@ -1,46 +1,21 @@
-import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Clock, User } from "lucide-react";
+import Image from "next/image";
+import { TAuthor } from "@/types/blog";
+import { getImageUrl } from "@/utils/image";
 
-interface BlogAuthorCardProps {
-  updatedAt: string;
+export default function BlogAuthorCard({ author, publishedAt, updatedAt, readingTime }: {
+  author?: TAuthor; publishedAt: string; updatedAt: string; readingTime?: string;
+}) {
+  const formatDate = (date: string) => new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Kathmandu" });
+  return <div className="mb-8 flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-card p-5">
+    {author?.picture && <Image src={getImageUrl(author.picture)} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />}
+    <div className="min-w-0 flex-1">
+      <p className="font-semibold">{author?.name || "Yachu Hair Oil"}</p>
+      {author?.role && <p className="text-sm text-muted-foreground">{author.role}</p>}
+      {author?.about && <p className="mt-2 text-sm text-muted-foreground">{author.about}</p>}
+      <p className="mt-2 text-sm text-muted-foreground">Published <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+        {updatedAt !== publishedAt && <> · Updated <time dateTime={updatedAt}>{formatDate(updatedAt)}</time></>}
+      </p>
+    </div>
+    {readingTime && <span className="text-sm text-muted-foreground">{readingTime} read</span>}
+  </div>;
 }
-
-const BlogAuthorCard = ({ updatedAt }: BlogAuthorCardProps) => {
-  const formattedDate = new Date(updatedAt).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-
-  return (
-    <Card className="mb-8">
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <Avatar className="h-12 w-12">
-              <AvatarImage src="/yachu.jpg" alt="Yachu Hair Oil" />
-              <AvatarFallback>
-                <User className="h-6 w-6" />
-              </AvatarFallback>
-            </Avatar>
-            <div>
-              <h3 className="font-semibold text-foreground">Yachu Hair Oil</h3>
-              <p className="text-sm text-muted-foreground">Posted {formattedDate}</p>
-            </div>
-          </div>
-          <div className="hidden md:flex items-center space-x-4 text-sm text-muted-foreground">
-            <div className="flex items-center">
-              <Clock className="mr-1 h-4 w-4" />5 min read
-            </div>
-            <Badge variant="outline">Blog</Badge>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-};
-
-export default BlogAuthorCard;

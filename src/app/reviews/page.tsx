@@ -1,80 +1,37 @@
+import Image from "next/image";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { SeoLandingPage } from "@/components/seo/seo-landing-page";
+import { testimonialsApi } from "@/services/api/testimonials";
+import { getImageUrl } from "@/utils/image";
+import { yachuPhone, yachuWhatsApp } from "@/constants/constant";
 
+export const revalidate = 3600;
 export const metadata = pageMetadata(
-  "Yachu Hair Oil Reviews: Real Customers, Real Results",
-  "Real reviews of Yachu Hair Oil from customers across Nepal and abroad, with before and after photos, how long they used it and what changed.",
-  "/reviews"
+  "Yachu Hair Oil Reviews: Customer Experiences and Photos",
+  "Read customer experiences published by Yachu and view their before and after photos. Explore products, usage instructions and ordering information in Nepal.",
+  "/reviews",
 );
-
-export default function ReviewsPage() {
-  return (
-    <SeoLandingPage
-      h1="Yachu Hair Oil Reviews: Real Customers, Real Results"
-      opening="Most customers across Nepal notice reduced kapal jharne (hair fall) and a calmer scalp within 3 to 6 weeks of regular oiling, while thicker baby hair takes 2 to 4 months. Here is an honest look at what real users report—and where results vary."
-      whatsappText="Hi, I read the Yachu Hair Oil reviews and want to order"
-      images={[
-        {
-          src: "/yachu-hair-oil-bottle.png",
-          alt: "Original Yachu Hair Oil bottle",
-          caption: "Original Yachu Hair Oil — Rs. 2,500",
-        },
-        {
-          src: "/hairfall-bottle.png",
-          alt: "Yachu Hair Oil for hair fall control",
-          caption: "33-herb Ayurvedic blend made in Nepal",
-        },
-      ]}
-      sections={[
-        {
-          heading: "What Customers Notice First (Weeks 2–6)",
-          paragraphs: [
-            "People dealing with dry scalp, chaya (dandruff), and daily hair fall from Kathmandu's hard water, dust, or helmet use usually notice softer hair and less breakage on the comb first.",
-            "Consistent scalp massage 2 to 3 times a week helps nourish hair roots without heavy chemical buildup.",
-          ],
-        },
-        {
-          heading: "Longer-Term Results (Months 2–4)",
-          paragraphs: [
-            "Customers who stick with a steady routine—oiling overnight or 2 hours before washing—often report baby hair along the hairline and fuller-feeling volume.",
-            "Results depend on the cause of hair fall. Stress, post-fever shedding, or nutritional gaps take time and a balanced diet alongside oiling.",
-          ],
-        },
-        {
-          heading: "When Yachu Is Not Enough",
-          paragraphs: [
-            "No hair oil can regrow hair on completely smooth, long-standing bald patches or cure medical conditions like alopecia areata or thyroid-related hair loss. If you notice sudden, patchy, or severe hair loss, please consult a dermatologist.",
-          ],
-        },
-      ]}
-      faqs={[
-        {
-          question: "Does Yachu Hair Oil really work for hair fall?",
-          answer:
-            "Many customers notice reduced hair fall within 3 to 6 weeks when they oil 2–3 times a week and wash with a mild shampoo. It helps strengthen roots and reduce breakage, though results vary by person.",
-        },
-        {
-          question: "How long does one bottle last?",
-          answer:
-            "For most people oiling 2 to 3 times a week, one bottle lasts several weeks to a couple of months depending on hair length. We also offer a 90 ml Sachet Oil pack (Rs. 990) if you want to try it first.",
-        },
-        {
-          question: "Are there any side effects?",
-          answer:
-            "Yachu Hair Oil is made from 33 Nepali herbs without harsh mineral oils. If you have a very sensitive scalp, do a small patch test behind your ear before full application.",
-        },
-        {
-          question: "Can both men and women use it?",
-          answer:
-            "Yes, men and women of all hair types use Yachu Hair Oil for hair fall, dryness, and scalp care.",
-        },
-      ]}
-      internalLinks={[
-        { href: "/products", label: "Shop Yachu Hair Oil" },
-        { href: "/how-to-order", label: "How to Order & Delivery Charges" },
-        { href: "/hair-oil-for-hairfall", label: "Yachu for Hair Fall Control" },
-        { href: "/blog/benefits-of-yachu-hairoil", label: "Benefits of Yachu Hair Oil" },
-      ]}
-    />
-  );
+export default async function ReviewsPage() {
+  const reviews = (await testimonialsApi.getTestimonials()).filter(review => review.review.trim());
+  return <article className="mx-auto max-w-5xl px-6 py-16">
+    <h1 className="text-4xl text-forest md:text-5xl">Yachu Hair Oil reviews and customer experiences</h1>
+    <p className="mt-5 max-w-3xl leading-8">These are customer accounts published in Yachu’s testimonial gallery. Their words describe personal experiences, not independently verified outcomes or a guarantee of what another person will experience. Photos are shown as supplied; the records do not include usage duration or consistent photo conditions.</p>
+    <div className="my-8 flex flex-wrap gap-4">
+      <a className="rounded-full bg-forest px-6 py-3 text-white" href={`https://wa.me/${yachuWhatsApp.replace(/[^0-9]/g, "")}`}>Ask about Yachu on WhatsApp</a>
+      <a className="rounded-full border border-forest px-6 py-3" href={`tel:${yachuPhone.replace(/\s/g, "")}`}>Call {yachuPhone}</a>
+    </div>
+    <div className="space-y-8">{reviews.map(review => <section key={review.id} className="rounded-2xl border border-border bg-card p-6">
+      <h2 className="text-2xl text-forest">{review.name}</h2>
+      {review.source && <p className="mt-2 text-sm text-muted-foreground">Recorded source: {review.source}</p>}
+      <blockquote className="my-5 text-lg leading-8">“{review.review}”</blockquote>
+      <div className="grid gap-5 sm:grid-cols-2">{[{ src: review.before, label: "Before" }, { src: review.after, label: "After" }].filter(photo => photo.src).map(photo => <figure key={photo.label}>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-background"><Image src={getImageUrl(photo.src!)} alt={`${photo.label} photo supplied with ${review.name}'s testimonial`} fill sizes="(max-width: 640px) 100vw, 450px" className="object-contain" /></div>
+        <figcaption className="mt-2 text-sm">{photo.label}</figcaption>
+      </figure>)}</div>
+    </section>)}</div>
+    {!reviews.length && <p className="py-8">No customer accounts are currently available. Contact the team with questions about the product.</p>}
+    <nav aria-label="Related guides" className="mt-10 flex flex-wrap gap-5 border-t border-border pt-8">
+      {[['/products/yachu-hair-oil', 'Product and current price'], ['/how-to-use', 'Usage instructions'], ['/how-to-order', 'Order and delivery'], ['/blog/yachu-hair-oil-benefits-what-it-does-and-what-it-doesnt', 'Benefits and limitations']].map(([href, label]) => <Link key={href} href={href} className="underline underline-offset-4">{label}</Link>)}
+    </nav>
+  </article>;
 }

@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
+import { BLOG_ALIASES } from "./src/lib/seo";
 
 const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/:path*", has: [{ type: "host", value: "yachu.vercel.app" }], destination: "https://www.yachunepal.com/:path*", statusCode: 301 },
       { source: "/:path*", has: [{ type: "host", value: "yachunepal.com" }], destination: "https://www.yachunepal.com/:path*", statusCode: 301 },
-      { source: "/blog/benifits-of-using-yachu-hair-oil", destination: "/blog/benefits-ofyachu-hair-oil", statusCode: 301 },
+      ...Object.entries(BLOG_ALIASES).map(([oldSlug, slug]) => ({ source: `/blog/${oldSlug}`, destination: `/blog/${slug}`, statusCode: 301 })),
+      { source: "/hair-oil-for-hair-fall", destination: "/hair-oil-for-hairfall", statusCode: 301 },
       ...Object.entries({ "1": "hairfall-case-250-ml", "2": "dandruff-case-250-ml", "3": "baldness-case-250-ml", "4": "sachet-oil-90-ml", "5": "yachu-shampoo-300-ml" }).map(([id, slug]) => ({ source: `/products/${id}`, destination: `/products/${slug}`, statusCode: 301 })),
     ];
   },

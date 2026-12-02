@@ -1,6 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { canonicalBlogSlug, SITE_URL } from "@/lib/seo";
 
 import { useBlog, useBlogs } from "@/hooks/use-blogs";
 import { getImageUrl } from "@/utils/image";
@@ -63,7 +66,8 @@ const BlogDetailsContent = ({ slug }: BlogDetailsContentProps) => {
     category: { category_name },
   } = blog;
 
-  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
+  const currentUrl = `${SITE_URL}/blog/${canonicalBlogSlug(slug)}`;
+  const guide = /dandruff|scalp/i.test(title) ? { href: "/hair-oil-for-dandruff", label: "Dandruff care guide" } : /growth|thinning|bald/i.test(title) ? { href: "/hair-growth-oil", label: "Hair growth oil guide" } : { href: "/hair-oil-for-hairfall", label: "Hair fall care guide" };
 
   const sanitizedContent = sanitizeBlogContent((blog_content || "").replace(/<(\/?)h1\b/gi, "<$1h2"));
 
@@ -82,7 +86,7 @@ const BlogDetailsContent = ({ slug }: BlogDetailsContentProps) => {
             <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl mb-8">
               {title}
             </h1>
-            <BlogAuthorCard updatedAt={updated_at} />
+            <BlogAuthorCard author={blog.author} publishedAt={blog.created_at} updatedAt={updated_at} readingTime={blog.blog_duration_to_read} />
             <SocialShare
               url={currentUrl}
               title={title}
@@ -93,9 +97,11 @@ const BlogDetailsContent = ({ slug }: BlogDetailsContentProps) => {
             <div className="mt-8">
               <article className="prose dark:prose-invert lg:prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary hover:prose-a:text-primary/80">
                 <div className="mb-8">
-                  <img
+                  <Image
                     src={getImageUrl(thumbnail_image)}
-                    alt={title}
+                    alt={blog.thumbnail_image_alt_description || title}
+                    sizes="(max-width: 1024px) 100vw, 1024px"
+                    preload
                     width={800}
                     height={500}
                     className="rounded-lg shadow-lg w-full object-cover border"
@@ -106,6 +112,13 @@ const BlogDetailsContent = ({ slug }: BlogDetailsContentProps) => {
                   className="blog-content leading-10 text-foreground"
                   dangerouslySetInnerHTML={{ __html: sanitizedContent }}
                 />
+                <nav aria-label="Related products and guides" className="mt-10 rounded-2xl border border-border bg-card p-6">
+                  <h2 className="text-2xl text-forest">Explore Yachu products and practical guides</h2>
+                  <p className="mt-3">Check the product details and instructions, or contact the team about an order.</p>
+                  <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+                    {[{ href: "/products/yachu-hair-oil", label: "Yachu Hair Oil and price" }, guide, { href: "/how-to-order", label: "Ordering and delivery" }, { href: "/reviews", label: "Customer experiences" }].map(link => <li key={link.href}><Link className="underline underline-offset-4" href={link.href}>{link.label}</Link></li>)}
+                  </ul>
+                </nav>
               </article>
             </div>
           </div>

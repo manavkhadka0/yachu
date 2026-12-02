@@ -78,7 +78,7 @@ export default function DandruffPage() {
         { href: "/products", label: "Shop Yachu Hair Oil" },
         { href: "/reviews", label: "Customer Reviews" },
         { href: "/how-to-order", label: "How to Order" },
-        { href: "/blog/100-ways-to-take-careof-hair-in-winter", label: "Winter Hair Care in Nepal" },
+        { href: "/blog/100-ways-to-take-care-of-your-hair-in-winter-the-ultimate-guide", label: "Winter Hair Care in Nepal" },
       ]}
     />
   );

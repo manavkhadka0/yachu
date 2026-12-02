@@ -78,7 +78,7 @@ export default function HairFallPage() {
         { href: "/products", label: "Shop Yachu Hair Oil" },
         { href: "/reviews", label: "Read Customer Reviews" },
         { href: "/how-to-order", label: "How to Order" },
-        { href: "/blog/how-to-apply-yachuhair-oil", label: "How to Apply Yachu Hair Oil" },
+        { href: "/blog/how-to-apply-yachu-hair-oil", label: "How to Apply Yachu Hair Oil" },
       ]}
     />
   );

@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 export const metadata: Metadata = {
-  title: "Yachu Hair Oil Photos: Bottle, Outlets and Results",
-  description: "Photos of Yachu Hair Oil bottles, packs, our outlets across Nepal and customer results. See what the original Yachu bottle looks like.",
+  title: "Yachu Hair Oil Photos: Products and Ingredients",
+  description: "Explore Yachu Hair Oil bottles, product packs and ingredient photos. See the original packaging and browse the Yachu range available in Nepal.",
   alternates: { canonical: "/gallery" },
 };
 const images = [

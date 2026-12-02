@@ -6,7 +6,7 @@ import { blogAPI } from "@/services/api/blogs";
 import { blogQueryKeys } from "@/hooks/use-blogs";
 import { getQueryClient } from "@/lib/get-query-client";
 import { getPublicBlogs } from "@/lib/public-blogs";
-import { canonicalBlogSlug, plainText, SITE_URL } from "@/lib/seo";
+import { canonicalBlogSlug, normalizeMetadata, plainText, SITE_URL } from "@/lib/seo";
 import { getImageUrl } from "@/utils/image";
 import { JsonLd } from "@/components/seo/json-ld";
 import BlogDetails from "./blog-details";
@@ -23,12 +23,14 @@ const getPost = cache(async (slug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  const description = plainText(post.blog_content || `Read ${post.title} on the Yachu blog.`).slice(0, 160);
+  const title = normalizeMetadata(post.meta_title) || post.title;
+  const description = normalizeMetadata(post.meta_description) || plainText(post.blog_content || `Read ${post.title} on the Yachu blog.`).slice(0, 160);
   return {
-    title: post.title, description,
+    title, description,
     alternates: { canonical: `/blog/${canonicalBlogSlug(slug)}` },
     robots: { index: true, follow: true },
-    openGraph: { title: post.title, description, type: "article", url: `${SITE_URL}/blog/${canonicalBlogSlug(slug)}`,
+    twitter: { card: "summary_large_image", title, description, images: post.thumbnail_image ? [getImageUrl(post.thumbnail_image)] : [] },
+    openGraph: { title, description, type: "article", url: `${SITE_URL}/blog/${canonicalBlogSlug(slug)}`,
       publishedTime: post.created_at, modifiedTime: post.updated_at,
       images: post.thumbnail_image ? [getImageUrl(post.thumbnail_image)] : [] },
   };

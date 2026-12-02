@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import Image from "next/image";
 import Link from "next/link";
 import { yachuPhone, yachuWhatsApp } from "@/constants/constant";
@@ -43,10 +44,7 @@ export function SeoLandingPage({
   whatsappText = "Hi, I want to order Yachu Hair Oil",
   images,
   sections,
-  reviews = [
-    "\"Before applying Yachu Hair Oil, I had a serious hair loss problem. After using it regularly, my hair fall reduced and I now have nice, growing hair.\" — Garima Rokaha, Kalanki",
-    "\"I was worried about thinning and daily hair fall, but after a few weeks of oiling with Yachu, my hair feels stronger, healthier, and is growing nicely.\" — Rabina Thapa Magar, Kalanki",
-  ],
+  reviews = [],
   faqs,
   internalLinks,
 }: SeoLandingPageProps) {
@@ -68,10 +66,7 @@ export function SeoLandingPage({
 
   return (
     <article className="mx-auto max-w-4xl px-6 py-12 md:py-16">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={faqJsonLd} />
 
       <header className="border-b border-black/10 pb-8">
         <h1 className="text-3xl font-semibold tracking-tight text-forest md:text-5xl">
@@ -150,8 +145,8 @@ export function SeoLandingPage({
         ))}
       </div>
 
-      {/* Customer review placeholders */}
-      <section className="my-12 rounded-2xl bg-card p-6">
+      {/* Only render supplied customer accounts. */}
+      {reviews.length > 0 && <section className="my-12 rounded-2xl bg-card p-6">
         <h2 className="text-xl font-semibold text-forest">
           What Customers Say
         </h2>
@@ -165,7 +160,7 @@ export function SeoLandingPage({
             </blockquote>
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* FAQs */}
       <section className="my-12">
