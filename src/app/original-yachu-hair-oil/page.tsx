@@ -35,7 +35,7 @@ export default function OriginalYachuPage() {
             "Crisp, clear label print with no spelling errors.",
             "Intact tamper-evident seal on the cap.",
             "Natural herbal aroma—not overpowering synthetic perfume.",
-            "Consistent Rs. 799 pricing for 100ml (be wary of suspiciously cheap listings).",
+            "Consistent official pricing: Rs. 2,500 for Yachu Hair Oil and Rs. 990 for Sachet Oil (90 ml) — be wary of suspiciously cheap listings.",
           ],
         },
         {
@@ -64,7 +64,7 @@ export default function OriginalYachuPage() {
         {
           question: "What is the official price of Yachu Hair Oil?",
           answer:
-            "The official price is Rs. 799 for a 100ml bottle.",
+            "The official price is Rs. 2,500 for Yachu Hair Oil and Rs. 990 for Sachet Oil (90 ml).",
         },
       ]}
       internalLinks={[

@@ -16,8 +16,8 @@ export default function ReviewsPage() {
       images={[
         {
           src: "/yachu-hair-oil-bottle.png",
-          alt: "Original Yachu Hair Oil 100ml bottle",
-          caption: "Original Yachu Hair Oil 100ml bottle",
+          alt: "Original Yachu Hair Oil bottle",
+          caption: "Original Yachu Hair Oil — Rs. 2,500",
         },
         {
           src: "/hairfall-bottle.png",
@@ -54,9 +54,9 @@ export default function ReviewsPage() {
             "Many customers notice reduced hair fall within 3 to 6 weeks when they oil 2–3 times a week and wash with a mild shampoo. It helps strengthen roots and reduce breakage, though results vary by person.",
         },
         {
-          question: "How long does one 100ml bottle last?",
+          question: "How long does one bottle last?",
           answer:
-            "For most people oiling 2 to 3 times a week, one 100ml bottle lasts about 4 to 6 weeks depending on hair length.",
+            "For most people oiling 2 to 3 times a week, one bottle lasts several weeks to a couple of months depending on hair length. We also offer a 90 ml Sachet Oil pack (Rs. 990) if you want to try it first.",
         },
         {
           question: "Are there any side effects?",

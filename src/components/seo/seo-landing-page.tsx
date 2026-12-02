@@ -39,7 +39,7 @@ export interface SeoLandingPageProps {
 export function SeoLandingPage({
   h1,
   opening,
-  priceSummary = "Rs. 799 (100ml) · Delivery Rs. 100 inside Kathmandu Valley, Rs. 150 outside",
+  priceSummary = "Yachu Hair Oil Rs. 2,500 · Sachet Oil (90 ml) Rs. 990 · Delivery Rs. 100 inside Kathmandu Valley, Rs. 150 outside",
   whatsappText = "Hi, I want to order Yachu Hair Oil",
   images,
   sections,

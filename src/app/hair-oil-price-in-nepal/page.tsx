@@ -11,28 +11,30 @@ export default function HairOilPricePage() {
   return (
     <SeoLandingPage
       h1="Hair Oil Price in Nepal 2026"
-      opening="Herbal hair oils in Nepal typically range from Rs. 300 to Rs. 1,500 per 100ml depending on ingredients and sourcing. Yachu Hair Oil costs Rs. 799 for 100ml (about Rs. 7.99 per ml) and blends 33 Nepali herbs."
+      opening="Herbal hair oils in Nepal range from Rs. 300 to Rs. 2,500+ depending on bottle size and herb concentration. Yachu Hair Oil is Rs. 2,500, with a 90 ml Sachet Oil option at Rs. 990, Yachu Shampoo (300 ml) at Rs. 1,000, and Sachet Shampoo at Rs. 100."
       whatsappText="Hi, I want to check Yachu Hair Oil price and combos"
       images={[
         {
           src: "/yachu-hair-oil-bottle.png",
-          alt: "Yachu Hair Oil 100ml bottle",
-          caption: "Yachu Hair Oil 100ml — Rs. 799",
+          alt: "Yachu Hair Oil bottle",
+          caption: "Yachu Hair Oil — Rs. 2,500",
         },
         {
           src: "/hairfall-bottle.png",
           alt: "Yachu Hair Oil combo pack",
-          caption: "Available in single bottles and value combos",
+          caption: "Available in full bottle, 90 ml Sachet Oil (Rs. 990), and Shampoo",
         },
       ]}
       sections={[
         {
           heading: "Popular Hair Oil Prices in Nepal (2026)",
           paragraphs: [
-            "When comparing hair oils, look at bottle size, price per ml, and whether the base is mineral oil or pure herbal infusion:",
+            "When comparing hair oils, look at bottle size and whether the base is mineral oil or pure herbal infusion:",
           ],
           bullets: [
-            "Yachu Hair Oil (100ml): Rs. 799 (~Rs. 7.99/ml) — 33 Nepali herbs for hair fall, dryness, and scalp care.",
+            "Yachu Hair Oil: Rs. 2,500 — 33 Nepali herbs for hair fall, dryness, and scalp care.",
+            "Yachu Sachet Oil (90 ml): Rs. 990 — convenient starter or travel size.",
+            "Yachu Shampoo (300 ml): Rs. 1,000 (Sachet Shampoo: Rs. 100).",
             "Hair Camp Oil (100ml): ~Rs. 850–1,000 — herbal blend for hair fall and conditioning.",
             "Ultimate Hair Oil (100ml): ~Rs. 750–950 — general nourishment and shine.",
             "Commercial mineral-oil brands (100ml): Rs. 150–350 — mostly fragrance and light coating.",
@@ -49,7 +51,7 @@ export default function HairOilPricePage() {
         {
           question: "What is the price of Yachu Hair Oil in Nepal?",
           answer:
-            "A 100ml bottle of Yachu Hair Oil is Rs. 799. Delivery is Rs. 100 inside Kathmandu Valley and Rs. 150 outside.",
+            "Yachu Hair Oil is Rs. 2,500, Sachet Oil (90 ml) is Rs. 990, Yachu Shampoo (300 ml) is Rs. 1,000, and Sachet Shampoo is Rs. 100. Delivery is Rs. 100 inside Kathmandu Valley and Rs. 150 outside.",
         },
         {
           question: "Why do herbal hair oils cost more than regular oils?",

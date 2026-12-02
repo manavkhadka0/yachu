@@ -66,7 +66,7 @@ export default function HairFallPage() {
         {
           question: "What is the price of Yachu Hair Oil in Nepal?",
           answer:
-            "A 100ml bottle is Rs. 799. Delivery is Rs. 100 inside Kathmandu Valley and Rs. 150 outside.",
+            "Yachu Hair Oil is Rs. 2,500 (and Sachet Oil 90 ml is Rs. 990). Delivery is Rs. 100 inside Kathmandu Valley and Rs. 150 outside.",
         },
         {
           question: "Can I use it if I have dandruff too?",

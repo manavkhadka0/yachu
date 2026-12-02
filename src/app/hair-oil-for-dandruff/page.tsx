@@ -21,8 +21,8 @@ export default function DandruffPage() {
         },
         {
           src: "/yachu-hair-oil-bottle.png",
-          alt: "Yachu Hair Oil 100ml bottle",
-          caption: "100ml bottle with 33 Nepali herbs",
+          alt: "Yachu Hair Oil bottle",
+          caption: "Yachu Hair Oil with 33 Nepali herbs — Rs. 2,500",
         },
       ]}
       sections={[
@@ -71,7 +71,7 @@ export default function DandruffPage() {
         {
           question: "What is the price and delivery charge?",
           answer:
-            "Yachu Hair Oil is Rs. 799 for 100ml. Delivery is Rs. 100 inside Kathmandu Valley and Rs. 150 outside.",
+            "Yachu Hair Oil is Rs. 2,500, Yachu Shampoo (300 ml) is Rs. 1,000, and Sachet Oil (90 ml) is Rs. 990. Delivery is Rs. 100 inside Kathmandu Valley and Rs. 150 outside.",
         },
       ]}
       internalLinks={[

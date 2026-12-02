@@ -16,7 +16,7 @@ export default function HowToOrderPage() {
       images={[
         {
           src: "/yachu-hair-oil-bottle.png",
-          alt: "Yachu Hair Oil 100ml ready for delivery",
+          alt: "Yachu Hair Oil ready for delivery",
           caption: "Fast delivery across Nepal",
         },
         {

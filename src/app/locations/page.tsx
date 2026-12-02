@@ -46,7 +46,7 @@ export default function LocationsHubPage() {
             href={`/buy-yachu-hair-oil/${loc.slug}`}
             className="rounded-2xl bg-card p-5 transition hover:shadow-md"
           >
-            <h2 className="text-lg font-semibold text-forest">{loc.name}</h2>
+            <h2 className="text-lg font-semibold text-forest">{loc.label}</h2>
             <p className="mt-1 text-sm text-neutral-600">
               View outlet details, delivery info &amp; directions
             </p>
