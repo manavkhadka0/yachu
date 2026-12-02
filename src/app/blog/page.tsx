@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 import { getPublicBlogs } from "@/lib/public-blogs";
 import { BlogCard } from "@/components/blog/blog-card";
 export const revalidate = 3600;
-export const metadata: Metadata = {
-  title: "Yachu Blog | Hair Care, Ingredients & News",
-  description: "Explore Yachu hair care guides, ingredient stories and company news from Nepal. Browse every published article.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Yachu Blog: Hair Fall, Dandruff and Hair Care Tips",
+  "Practical hair care from Yachu: hair fall, dandruff, hair growth, winter and summer routines, and how to get the most from hair oil.",
+  "/blog",
+);
 export default async function BlogPage() {
   const posts = await getPublicBlogs();
   return <section className="mx-auto max-w-7xl px-6 py-16">

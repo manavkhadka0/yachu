@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const loc = getLocation(location);
   if (!loc) return {};
 
-  const title = `Buy Yachu Hair Oil in ${loc.label} | Yachu Nepal`;
-  const description = `Order Yachu Hair Oil in ${loc.label} with cash on delivery. Premium Ayurvedic hair oil for dandruff, hairfall and baldness — delivered to your door in ${loc.label}.`;
+  const title = `Yachu Hair Oil in ${loc.label}: Outlet, Map and Price`;
+  const description = `Buy original Yachu Hair Oil in ${loc.label}. Outlet address, opening hours, map and phone. Rs. 2,500 a bottle, or order online for home delivery.`;
 
   return {
     title,
