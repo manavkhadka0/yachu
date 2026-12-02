@@ -8,6 +8,7 @@ import {
   TTag,
   TAuthor,
 } from "@/types/blog";
+import { sourceBlogSlug } from "@/lib/seo";
 import { BASE_API_URL } from "@/utils/config";
 import { franchise } from "@/constants/constant";
 
@@ -76,7 +77,7 @@ class BlogAPI {
     }
 
     const response = await fetch(url.toString(), {
-      next: { revalidate: 10 },
+      next: { revalidate: 3600 },
       headers: { "Content-Type": "application/json" },
     });
 
@@ -89,14 +90,13 @@ class BlogAPI {
   }
 
   async getBlogBySlug(slug: string): Promise<TBlog> {
-    const response = await fetch(`${BASE_API_URL}/post-single/${slug}/`, {
-      next: { revalidate: 10 },
+    const response = await fetch(`${BASE_API_URL}/post-single/${sourceBlogSlug(slug)}/`, {
+      next: { revalidate: 3600 },
       headers: { "Content-Type": "application/json" },
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.detail || `Failed to fetch blog: ${slug}`);
+      throw new Error(`Blog request failed (${response.status}): ${slug}`);
     }
     const result = await response.json();
     return result.data;

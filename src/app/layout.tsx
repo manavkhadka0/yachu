@@ -41,22 +41,14 @@ const devanagari = Noto_Serif_Devanagari({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yachunepal.com"),
+  metadataBase: new URL("https://www.yachunepal.com"),
   title: "Yachu Hair Oil - Made in Nepal with 33 Ingredients",
   description:
-    "Are you suffering from hair loss, dandruff, or baldness? Try Yachuhair oil, made in Nepal with 33 Ingredients for healthier, stronger hair.",
-  keywords: [
-    "Yachu",
-    "hair oil",
-    "Nepal",
-    "Ingredients",
-    "Natural hair care",
-    "Natural hair product",
-  ],
+    "Are you suffering from hair loss, dandruff, or baldness? Try Yachu hair oil, made in Nepal with 33 Ingredients for healthier, stronger hair.",
   openGraph: {
     title: "Yachu Hair Oil - Made in Nepal with 33 Ingredients",
     description:
-      "Are you suffering from hair loss, dandruff, or baldness? Try Yachuhair oil, made in Nepal with 33 Ingredients for healthier, stronger hair.",
+      "Are you suffering from hair loss, dandruff, or baldness? Try Yachu hair oil, made in Nepal with 33 Ingredients for healthier, stronger hair.",
     images: [
       {
         url: "/yachu-hair-oil-bottle.png",

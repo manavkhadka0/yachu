@@ -1,69 +1,48 @@
+import { cache } from "react";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { getQueryClient } from "@/lib/get-query-client";
 import { productsApi } from "@/services/api/products";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SITE_URL, plainText } from "@/lib/seo";
+import { getImageUrl } from "@/utils/image";
+import { getItemUnitPrice } from "@/services/lib/utils";
+import { JsonLd } from "@/components/seo/json-ld";
+import { LatestPosts } from "@/components/blog/latest-posts";
 import ProductDetail from "./product-details";
 
-interface ProductDetailPageProps {
-  params: Promise<{ slug: string }>;
+type Props = { params: Promise<{ slug: string }> };
+export const revalidate = 3600;
+const getProduct = cache(async (slug: string) => {
+  const product = (await productsApi.getProducts()).find(product => product.slug === slug);
+  if (!product) notFound();
+  return product;
+});
+export async function generateStaticParams() {
+  return (await productsApi.getProducts()).map(product => ({ slug: product.slug }));
 }
-
-export async function generateMetadata({
-  params,
-}: ProductDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return {
-    title: `Product Details | Product ${slug}`,
-    description: `Detailed information about our natural hair care product. High-quality ingredients and traditional craftsmanship.`,
-    keywords: [
-      "natural hair care",
-      "organic product",
-      "hair treatment",
-      "beauty product",
-      `product ${slug}`,
-    ],
-    openGraph: {
-      title: `Product Details | Product ${slug}`,
-      description: `Detailed information about our natural hair care product. High-quality ingredients and traditional craftsmanship.`,
-      type: "website",
-      images: [
-        {
-          url: "/og-product-detail.jpg",
-          width: 1200,
-          height: 630,
-          alt: "Natural Hair Care Product Details",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `Product Details | Product ${slug}`,
-      description: `Detailed information about our natural hair care product.`,
-      images: ["/og-product-detail.jpg"],
-    },
-  };
+  const product = await getProduct(slug);
+  const title = `${product.title} | Yachu Nepal`;
+  const description = `Buy ${product.title} for Rs. ${getItemUnitPrice(product, 1).toLocaleString("en-US")} in Nepal. View product details and order online with cash on delivery.`.slice(0, 160);
+  return { title, description, alternates: { canonical: `/products/${product.slug}` },
+    openGraph: { title, description, url: `${SITE_URL}/products/${product.slug}`, images: [getImageUrl(product.image1)] } };
 }
-
-export default async function ProductDetailPage({
-  params,
-}: ProductDetailPageProps) {
+export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
+  const [product, products] = await Promise.all([getProduct(slug), productsApi.getProducts()]);
   const queryClient = getQueryClient();
-
-  await Promise.all([
-    queryClient.prefetchQuery({
-      queryKey: ["product", slug],
-      queryFn: () => productsApi.getProductBySlug(slug),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: ["products"],
-      queryFn: productsApi.getProducts,
-    }),
-  ]);
-
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <ProductDetail params={params} />
-    </HydrationBoundary>
-  );
+  queryClient.setQueryData(["product", slug], product);
+  queryClient.setQueryData(["products"], products);
+  return <>
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Product", name: product.title,
+      description: plainText(product.description || product.title), image: getImageUrl(product.image1), sku: String(product.id),
+      brand: { "@type": "Brand", name: "Yachu" },
+      offers: { "@type": "Offer", url: `${SITE_URL}/products/${product.slug}`, priceCurrency: "NPR",
+        price: getItemUnitPrice(product, 1), seller: { "@type": "Organization", name: "Yachu Hair Oil" } }
+    }} />
+    <HydrationBoundary state={dehydrate(queryClient)}><ProductDetail params={params} /></HydrationBoundary>
+    <LatestPosts />
+  </>;
 }

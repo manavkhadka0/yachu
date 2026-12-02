@@ -1,5 +1,5 @@
 export const INGREDIENTS = [
-  { en: "False Daisy", np: "भृङ्गराज", emoji: "/ingredients/1 (1).png" },
+  { en: "Bhringraj (False Daisy)", np: "भृङ्गराज", emoji: "/ingredients/1 (1).png" },
   { en: "Clove", np: "ल्वंग", emoji: "/ingredients/1 (2).png" },
   { en: "Rosemary", np: "गुहमेहदि", emoji: "/ingredients/1 (3).png" },
   { en: "Cinnamon", np: "दालचिनी", emoji: "/ingredients/1 (4).png" },
@@ -39,5 +39,5 @@ export const INGREDIENTS = [
   { en: "Alo-weed", np: "शंखपुस्पी", emoji: "/ingredients/1 (30).png" },
   { en: "Coconut", np: "नरिवल", emoji: "/ingredients/1 (31).png" },
   { en: "Black Cumin", np: "कालो जीरा", emoji: "/ingredients/1 (32).png" },
-  { en: "Onion Seed", np: "प्याजको बीउ", emoji: "/ingredients/1 (7).png" },
+  { en: "Onion Seed", np: "प्याजको बीउ", emoji: "" },
 ];

@@ -1,5 +1,4 @@
-import PrivacyPolicy from "@/components/privacy-policy/PrivacyPolicy";
-
-export default function PrivacyPolicyPage() {
-  return <PrivacyPolicy />;
-}
+import { Metadata } from "next";
+import { PolicyPage } from "@/components/policy-page";
+export const metadata: Metadata = { title: "Privacy Policy | Yachu Nepal", description: "Yachu collects the details you enter when ordering or contacting us, including your name, phone number, delivery address and message. We use these details ", alternates: { canonical: "/privacy-policy" } };
+export default function Page() { return <PolicyPage title="Privacy Policy" sections={[{"title": "Information used for orders", "text": "Yachu collects the details you enter when ordering or contacting us, including your name, phone number, delivery address and message. We use these details to confirm and fulfil orders and respond to enquiries."}, {"title": "Website analytics and advertising", "text": "This website integrates Google Analytics, PostHog and Meta Pixel. These services may receive browsing events, device information and cookie identifiers to help measure website use and advertising performance. Your browser settings can restrict cookies, though some features may work differently."}, {"title": "Payments and delivery", "text": "Order fulfilment requires relevant contact and address details to be available to the people arranging delivery. If you choose an online payment option, payment processing is handled through the payment provider. Do not send card details or payment passwords in contact messages."}, {"title": "Questions about your information", "text": "Contact Yachu to ask about personal information submitted through this site, request a correction, or discuss deletion. Include enough information to identify your order or enquiry, but do not send passwords or unnecessary sensitive information."}]} />; }

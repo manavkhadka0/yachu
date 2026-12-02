@@ -24,13 +24,13 @@ function IngredientChip({
       className="flex items-center justify-center overflow-hidden rounded-full border-2 border-slate-100 bg-white shadow-sm transition-all duration-300 hover:scale-110 hover:border-gold hover:shadow-xl"
       style={{ width: chipSize, height: chipSize }}
     >
-      <Image
+      {ing.emoji ? <Image
         src={ing.emoji}
-        alt={ing.en}
+        alt={`${ing.en} (${ing.np}) ingredient used in Yachu hair oil`}
         width={96}
         height={96}
         className="h-full w-full object-contain"
-      />
+      /> : <span className="px-1 text-center text-[9px] leading-tight text-forest">{ing.en}</span>}
     </div>
   );
 }
@@ -166,13 +166,13 @@ const Ingredients = () => {
                 key={ing.en}
                 className="flex items-center gap-2 rounded-full border border-forest/10 bg-white px-3.5 py-2 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-md"
               >
-                <Image
+                {ing.emoji && <Image
                   src={ing.emoji}
-                  alt=""
+                  alt={`${ing.en} (${ing.np}) ingredient used in Yachu hair oil`}
                   width={40}
                   height={40}
                   className="h-5 w-5 object-contain"
-                />
+                />}
                 <span className="text-sm font-medium text-forest md:text-base">
                   {ing.en}
                 </span>

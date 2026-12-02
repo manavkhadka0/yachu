@@ -1,44 +1,17 @@
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
-import { getQueryClient } from "@/lib/get-query-client";
-import { blogAPI } from "@/services/api/blogs";
-import { blogQueryKeys } from "@/hooks/use-blogs";
-import Blog from "./blog";
 import { Metadata } from "next";
-
+import { getPublicBlogs } from "@/lib/public-blogs";
+import { BlogCard } from "@/components/blog/blog-card";
+export const revalidate = 3600;
 export const metadata: Metadata = {
-  title: "Yachu Blogs | Hair Growth, Care, and Loss",
-  description:
-    "Read Yachus Hair Oil's latest blogs about hair growth, hair care, and hair loss. Expert advice and insights for healthier hair.",
-  keywords: ["hair growth", "hair care", "hair loss", "blogs", "expert advice"],
-  openGraph: {
-    title: "Yachu Blogs | Hair Growth, Care, and Loss",
-    description:
-      "Expert advice and insights for healthier hair. Read our latest blogs on hair growth, care, and loss.",
-    images: [
-      {
-        url: "/banner.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Hair Care Blog",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
+  title: "Yachu Blog | Hair Care, Ingredients & News",
+  description: "Explore Yachu hair care guides, ingredient stories and company news from Nepal. Browse every published article.",
+  alternates: { canonical: "/blog" },
 };
-export default async function Page() {
-  const queryClient = getQueryClient();
-  const filters = { page: 1, page_size: 10 };
-
-  await queryClient.prefetchQuery({
-    queryKey: blogQueryKeys.list(filters),
-    queryFn: () => blogAPI.getBlogs(filters),
-  });
-
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <Blog />
-    </HydrationBoundary>
-  );
+export default async function BlogPage() {
+  const posts = await getPublicBlogs();
+  return <section className="mx-auto max-w-7xl px-6 py-16">
+    <h1 className="text-4xl text-forest md:text-6xl">Our blog</h1>
+    <p className="mt-4">Hair care guides, ingredients and news from Yachu.</p>
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{posts.map(post => <BlogCard key={post.slug} blog={post} />)}</div>
+  </section>;
 }

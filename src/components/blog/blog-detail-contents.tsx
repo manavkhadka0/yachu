@@ -3,7 +3,7 @@
 import React from "react";
 
 import { useBlog, useBlogs } from "@/hooks/use-blogs";
-import { BASE_URL } from "@/utils/config";
+import { getImageUrl } from "@/utils/image";
 import { sanitizeBlogContent } from "@/utils/htmlsanitizer";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -65,11 +65,11 @@ const BlogDetailsContent = ({ slug }: BlogDetailsContentProps) => {
 
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
 
-  const sanitizedContent = sanitizeBlogContent(blog_content || "");
+  const sanitizedContent = sanitizeBlogContent((blog_content || "").replace(/<(\/?)h1\b/gi, "<$1h2"));
 
   return (
     <>
-      <section className="py-12 px-3 sm:px-20 xl:px-72 bg-background sm:py-16 lg:py-10">
+      <section className="py-12 px-3 sm:px-6 bg-background sm:py-16 lg:py-10">
         <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
           <div className="max-w-5xl mx-auto">
             <BlogBreadcrumb title={title} />{" "}
@@ -94,7 +94,7 @@ const BlogDetailsContent = ({ slug }: BlogDetailsContentProps) => {
               <article className="prose dark:prose-invert lg:prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary hover:prose-a:text-primary/80">
                 <div className="mb-8">
                   <img
-                    src={BASE_URL + thumbnail_image}
+                    src={getImageUrl(thumbnail_image)}
                     alt={title}
                     width={800}
                     height={500}

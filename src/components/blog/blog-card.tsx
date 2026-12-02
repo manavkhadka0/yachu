@@ -1,3 +1,4 @@
+import { canonicalBlogSlug } from "@/lib/seo";
 import { TBlog } from "@/types/blog";
 
 import Link from "next/link";
@@ -25,7 +26,7 @@ export const BlogCard = ({ blog }: BlogCardProps) => {
 
   return (
     <Link
-      href={`/blog/${blog.slug}`}
+      href={`/blog/${canonicalBlogSlug(blog.slug)}`}
       className="group block overflow-hidden rounded-2xl border border-border bg-background transition-all hover:-translate-y-1 hover:shadow-xl"
     >
       <article className="flex h-full flex-col">

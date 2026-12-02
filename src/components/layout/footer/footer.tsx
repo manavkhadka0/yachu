@@ -25,17 +25,18 @@ const SOCIAL_LINKS = [
 ];
 
 const CATEGORIES_LINKS = [
-  { name: "For Dandruff", href: "/#products" },
-  { name: "For Hairfall", href: "/#products" },
-  { name: "For Baldness", href: "/#products" },
+  { name: "For Dandruff", href: "/products/dandruff-case-250-ml" },
+  { name: "For Hairfall", href: "/products/hairfall-case-250-ml" },
+  { name: "For Baldness", href: "/products/baldness-case-250-ml" },
 ];
 
 const SUPPORT_LINKS = [
-  { name: "Privacy Policy", href: "/contact" },
-  { name: "Refund Policy", href: "/contact" },
-  { name: "Shipping Policy", href: "/contact" },
-  { name: "Terms of Service", href: "/" },
-  { name: "Proposal", href: "/proposal" },
+  { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Refund Policy", href: "/refund-policy" },
+  { name: "Shipping Policy", href: "/shipping-policy" },
+  { name: "Terms of Service", href: "/terms" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "Blog", href: "/blog" },
 ];
 
 const FOOTER_LOCATION_LINKS = [

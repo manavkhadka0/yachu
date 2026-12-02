@@ -5,7 +5,7 @@ export const productsApi = {
   async getProducts(): Promise<TProduct[]> {
     try {
       const res = await fetch(`${BASE_API_URL}/products/?product=all`, {
-        next: { revalidate: 10 },
+        next: { revalidate: 3600 },
       });
       
       if (!res.ok) {
@@ -22,7 +22,7 @@ export const productsApi = {
   async getProductBySlug(slug: string): Promise<TProduct> {
     try {
       const res = await fetch(`${BASE_API_URL}/products/${slug}`, {
-        next: { revalidate: 10 },
+        next: { revalidate: 3600 },
       });
       
       if (!res.ok) {

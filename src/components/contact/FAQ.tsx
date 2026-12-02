@@ -1,5 +1,6 @@
 "use client";
 
+import { JsonLd } from "@/components/seo/json-ld";
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { FAQs } from "@/types/faqs";
@@ -28,7 +29,7 @@ const FAQ_LIST: FAQs = [
     question:
       "What makes Yachu Hair Oil different from other hair care products on the market?",
     answer:
-      "Yachu Hair Oil stands out for its commitment to blending tradition with innovation. Our premium botanical oils, crafted through generations-old techniques, harness the power of natural ingredients like coconut, olive, almond, and castor oils. Our expert formulations are designed to cater to various hair goals, providing a unique and effective solution for healthier, more beautiful hair.",
+      "Yachu Hair Oil stands out for its commitment to blending tradition with innovation. Our premium botanical oils, crafted through generations-old techniques, harness the power of natural ingredients like coconut, almond, rosemary, and amla. Our expert formulations are designed to cater to various hair goals, providing a unique and effective solution for healthier, more beautiful hair.",
   },
   {
     id: 2,
@@ -55,6 +56,7 @@ const FAQ = ({ limit }: { limit?: number }) => {
 
   return (
     <div className="w-full space-y-3 text-left">
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ_LIST.slice(0, limit).map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }} />
       {FAQ_LIST.slice(0, limit).map(({ question, answer }, index) => {
         const isOpen = open === index;
         return (

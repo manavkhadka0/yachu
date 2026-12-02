@@ -77,11 +77,11 @@ function LocationSchema({ label, slug }: { label: string; slug: string }) {
     "@type": "LocalBusiness",
     name: `Yachu Hair Oil — ${label}`,
     description: `Buy Yachu Hair Oil in ${label}, Nepal. Cash on delivery available.`,
-    url: `https://yachunepal.com/buy-yachu-hair-oil/${slug}`,
+    url: `https://www.yachunepal.com/buy-yachu-hair-oil/${slug}`,
     telephone: yachuPhone,
     areaServed: { "@type": "Place", name: `${label}, Nepal` },
     brand: { "@type": "Brand", name: "Yachu Hair Oil" },
-    image: "https://yachunepal.com/yachuoil.webp",
+    image: "https://www.yachunepal.com/yachuoil.webp",
   };
 
   const breadcrumb = {
@@ -92,13 +92,13 @@ function LocationSchema({ label, slug }: { label: string; slug: string }) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://yachunepal.com/",
+        item: "https://www.yachunepal.com/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: `Yachu in ${label}`,
-        item: `https://yachunepal.com/buy-yachu-hair-oil/${slug}`,
+        item: `https://www.yachunepal.com/buy-yachu-hair-oil/${slug}`,
       },
     ],
   };
