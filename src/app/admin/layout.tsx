@@ -25,9 +25,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <SidebarProvider>
           <div className="flex min-h-screen w-full">
             <AppSidebar />
-            <div className="flex flex-col flex-1 overflow-hidden">
+            <div className="flex flex-col flex-1 overflow-x-clip">
               <AdminHeader />
-              <main className="flex-1 overflow-auto bg-background">
+              <main className="flex-1 overflow-x-clip bg-background">
                 {children}
               </main>
             </div>

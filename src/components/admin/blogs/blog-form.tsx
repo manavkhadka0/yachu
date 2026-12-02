@@ -250,7 +250,7 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           {/* Top Header */}
-          <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 md:px-8 py-3.5 flex items-center justify-between">
+          <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-200 px-4 md:px-8 py-3.5 flex items-center justify-between -xs">
             <button
               type="button"
               onClick={() => router.back()}

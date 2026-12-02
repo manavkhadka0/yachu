@@ -18,20 +18,6 @@ export const metadata: Metadata = {
 export default function AddBlogPage() {
   return (
     <div className=" mx-auto py-6 px-5">
-      <Breadcrumb className="mb-6">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/admin/blogs">Blogs</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Add New Blog</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
       <BlogForm mode="create" />
     </div>
   );
