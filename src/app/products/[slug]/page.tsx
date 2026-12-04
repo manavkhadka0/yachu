@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cache } from "react";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { getQueryClient } from "@/lib/get-query-client";
@@ -49,6 +50,13 @@ export default async function ProductDetailPage({ params }: Props) {
         price: getItemUnitPrice(product, 1), seller: { "@type": "Organization", name: "Yachu Hair Oil" } }
     }} />
     <HydrationBoundary state={dehydrate(queryClient)}><ProductDetail params={params} /></HydrationBoundary>
+    <nav aria-label="Product guides" className="mx-auto max-w-7xl px-6 py-8">
+      <h2 className="text-2xl font-semibold text-forest">Before You Choose Your Oil</h2>
+      <ul className="mt-4 flex flex-wrap gap-5 text-base text-forest">
+        <li><Link className="underline underline-offset-4" href="/yachu-hair-oil-ingredients">Ingredient Guide</Link></li>
+        <li><Link className="underline underline-offset-4" href="/how-to-use">How to Use</Link></li>
+      </ul>
+    </nav>
     <LatestPosts />
   </>;
 }

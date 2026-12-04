@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,6 +27,7 @@ export interface SeoSection {
 }
 
 export interface SeoLandingPageProps {
+  children?: ReactNode;
   h1: string;
   opening: string;
   priceSummary?: string;
@@ -38,6 +40,7 @@ export interface SeoLandingPageProps {
 }
 
 export function SeoLandingPage({
+  children,
   h1,
   opening,
   priceSummary = "Yachu Hair Oil Rs. 2,500 · Sachet Oil (90 ml) Rs. 990 · Delivery Rs. 100 inside Kathmandu Valley, Rs. 150 outside",
@@ -121,6 +124,8 @@ export function SeoLandingPage({
           ))}
         </section>
       )}
+
+      {children}
 
       {/* Main content sections */}
       <div className="space-y-10">

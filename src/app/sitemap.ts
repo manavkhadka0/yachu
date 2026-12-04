@@ -6,7 +6,7 @@ import outlets from "@/content/outlets.json";
 export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, products] = await Promise.all([getPublicBlogs(), productsApi.getProducts()]);
-  const paths = ["", "/about", "/contact", "/how-to-use", "/products", "/blog", "/gallery", "/locations", "/reviews", "/faq", "/order-from-abroad", "/hair-oil-for-hairfall", "/hair-growth-oil", "/hair-oil-for-dandruff", "/hair-oil-price-in-nepal", "/nepali-hair-oil", "/original-yachu-hair-oil", "/how-to-order", "/shipping-policy", "/refund-policy", "/privacy-policy", "/terms", "/purchase", "/instant-order", "/dashain-dhamaka"];
+  const paths = ["/yachu-hair-oil-ingredients", "", "/about", "/contact", "/how-to-use", "/products", "/blog", "/gallery", "/locations", "/reviews", "/faq", "/order-from-abroad", "/hair-oil-for-hairfall", "/hair-growth-oil", "/hair-oil-for-dandruff", "/hair-oil-price-in-nepal", "/nepali-hair-oil", "/original-yachu-hair-oil", "/how-to-order", "/shipping-policy", "/refund-policy", "/privacy-policy", "/terms", "/purchase", "/instant-order", "/dashain-dhamaka"];
   return [
     ...paths.map(path => ({ url: `${SITE_URL}${path || "/"}` })),
     ...products.map(product => ({ url: `${SITE_URL}/products/${product.slug}` })),

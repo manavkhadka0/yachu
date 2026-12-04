@@ -6,7 +6,7 @@ import { getPublicBlogs } from "@/lib/public-blogs";
 import { BlogCard } from "@/components/blog/blog-card";
 
 export const revalidate = 3600;
-const PAGE_SIZE = 16;
+const PAGE_SIZE = 15;
 
 type Props = {
   searchParams: Promise<{ page?: string }>;
@@ -73,11 +73,10 @@ export default async function BlogPage({ searchParams }: Props) {
               key={p}
               href={pageHref(p)}
               aria-current={p === currentPage ? "page" : undefined}
-              className={`rounded-md border px-3 py-2 text-sm ${
-                p === currentPage
+              className={`rounded-md border px-3 py-2 text-sm ${p === currentPage
                   ? "border-forest bg-forest text-white"
                   : "hover:bg-muted"
-              }`}
+                }`}
             >
               {p}
             </Link>

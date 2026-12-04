@@ -35,7 +35,7 @@ function IngredientChip({
   );
 }
 
-const Ingredients = () => {
+const Ingredients = ({ embedded = false }: { embedded?: boolean }) => {
   const inner = INGREDIENTS.slice(0, 12);
   const outer = INGREDIENTS.slice(12);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -59,15 +59,16 @@ const Ingredients = () => {
   return (
     <section
       id="ingredients"
-      className="relative overflow-hidden bg-card py-20 md:py-28"
+      className={embedded ? "relative my-10 overflow-hidden rounded-2xl bg-card py-10 md:py-14" : "relative overflow-hidden bg-card py-20 md:py-28"}
     >
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading eyebrow="Born of the earth" title="33 herbs from Nepal" />
+        <SectionHeading eyebrow="Born of the earth" title="33 herbs from Nepal" size={embedded ? "sm" : "default"} />
 
         <div
+          aria-hidden="true"
           ref={containerRef}
           className="relative mx-auto flex aspect-square items-center justify-center"
-          style={{ width: "min(640px, 87vw)" }}
+          style={{ width: "min(640px, 100%)" }}
         >
           {/* Dotted Rings */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -94,7 +95,7 @@ const Ingredients = () => {
           </div>
 
           {/* Outer Ring */}
-          <div className="absolute inset-0 animate-spin-slow">
+          <div className="absolute inset-0 animate-spin-slow motion-reduce:animate-none">
             {outer.map((ing, i) => {
               const angle = (i / outer.length) * 360;
               return (
@@ -112,7 +113,7 @@ const Ingredients = () => {
           </div>
 
           {/* Inner Ring */}
-          <div className="absolute inset-0 animate-counter-spin">
+          <div className="absolute inset-0 animate-counter-spin motion-reduce:animate-none">
             {inner.map((ing, i) => {
               const angle = (i / inner.length) * 360;
               return (
@@ -160,25 +161,27 @@ const Ingredients = () => {
           <h3 className="mb-8 font-display text-2xl text-forest md:text-3xl">
             Yachu Hair Oil - Ingredients
           </h3>
-          <ul className="flex flex-wrap gap-2.5 md:justify-center md:gap-3">
+          <ul className={embedded ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "flex flex-wrap gap-2.5 md:justify-center md:gap-3"}>
             {INGREDIENTS.map((ing) => (
               <li
                 key={ing.en}
-                className="flex items-center gap-2 rounded-full border border-forest/10 bg-white px-3.5 py-2 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-md"
+                className={embedded ? "flex min-w-0 items-center gap-3 rounded-xl border border-forest/10 bg-white p-4" : "flex items-center gap-2 rounded-full border border-forest/10 bg-white px-3.5 py-2 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-md"}
               >
                 {ing.emoji && <Image
                   src={ing.emoji}
-                  alt={`${ing.en} (${ing.np}) ingredient used in Yachu hair oil`}
-                  width={40}
-                  height={40}
-                  className="h-5 w-5 object-contain"
+                  alt=""
+                  width={48}
+                  height={48}
+                  className={embedded ? "h-12 w-12 shrink-0 object-contain" : "h-5 w-5 object-contain"}
                 />}
-                <span className="text-sm font-medium text-forest md:text-base">
+                <div className={embedded ? "min-w-0" : "contents"}>
+                <span className={embedded ? "block text-base font-medium text-forest" : "text-sm font-medium text-forest md:text-base"}>
                   {ing.en}
                 </span>
-                <span className="font-devanagari text-xs text-forest/70 md:text-sm">
+                <span lang="ne" className={embedded ? "mt-1 block font-devanagari text-sm text-forest/70" : "font-devanagari text-xs text-forest/70 md:text-sm"}>
                   ({ing.np})
                 </span>
+                </div>
               </li>
             ))}
           </ul>

@@ -35,6 +35,9 @@ const CATEGORIES_LINKS = [
 ];
 
 const SUPPORT_LINKS = [
+  { name: "How to Use Yachu Hair Oil", href: "/how-to-use" },
+  { name: "Yachu Hair Oil Ingredients", href: "/yachu-hair-oil-ingredients" },
+  { name: "About Yachu", href: "/about" },
   { name: "Frequently Asked Questions", href: "/faq" },
   { name: "Ordering from Abroad", href: "/order-from-abroad" },
   { name: "Customer Reviews", href: "/reviews" },
