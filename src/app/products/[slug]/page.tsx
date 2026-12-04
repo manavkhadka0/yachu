@@ -46,8 +46,46 @@ export default async function ProductDetailPage({ params }: Props) {
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Product", name: product.title,
       description: plainText(product.description || product.title), image: getImageUrl(product.image1), sku: String(product.id),
       brand: { "@type": "Brand", name: "Yachu" },
-      offers: { "@type": "Offer", url: `${SITE_URL}/products/${product.slug}`, priceCurrency: "NPR",
-        price: getItemUnitPrice(product, 1), seller: { "@type": "Organization", name: "Yachu Hair Oil" } }
+      offers: {
+        "@type": "Offer",
+        url: `${SITE_URL}/products/${product.slug}`,
+        priceCurrency: "NPR",
+        price: getItemUnitPrice(product, 1),
+        availability: "https://schema.org/InStock",
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: "NP",
+          returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+        },
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value: 100,
+            currency: "NPR",
+          },
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: "NP",
+          },
+          deliveryTime: {
+            "@type": "ShippingDeliveryTime",
+            handlingTime: {
+              "@type": "QuantitativeValue",
+              minValue: 0,
+              maxValue: 1,
+              unitCode: "DAY",
+            },
+            transitTime: {
+              "@type": "QuantitativeValue",
+              minValue: 1,
+              maxValue: 3,
+              unitCode: "DAY",
+            },
+          },
+        },
+        seller: { "@type": "Organization", name: "Yachu Hair Oil" },
+      }
     }} />
     <HydrationBoundary state={dehydrate(queryClient)}><ProductDetail params={params} /></HydrationBoundary>
     <nav aria-label="Product guides" className="mx-auto max-w-7xl px-6 py-8">
