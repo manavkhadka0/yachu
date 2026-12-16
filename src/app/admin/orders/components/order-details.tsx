@@ -4,7 +4,7 @@ import Image from "next/image";
 import { TOrder } from "@/types/order";
 import { formatCurrency, formatDate } from "./utils";
 import { getImageUrl } from "@/utils/image";
-import { dashainUnitPrice } from "@/constants/offers";
+import { dashainUnitPrice, DELIVERY_CHARGE } from "@/constants/offers";
 
 const getOrderItemPricing = (item: TOrder["order_products"][number]) => {
   const slug = item.product.title
@@ -25,11 +25,30 @@ const getOrderItemPricing = (item: TOrder["order_products"][number]) => {
   };
 };
 
+const getDeliveryCharge = (order: TOrder) => {
+  const deliveryDetails = `${order.delivery_address} ${order.remarks ?? ""}`.toLowerCase();
+
+  if (deliveryDetails.includes("outside kathmandu valley")) {
+    return DELIVERY_CHARGE.outside;
+  }
+  if (deliveryDetails.includes("inside kathmandu valley")) {
+    return DELIVERY_CHARGE.inside;
+  }
+  return 0;
+};
+
 interface OrderDetailsProps {
   order: TOrder;
 }
 
-const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => (
+const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => {
+  const itemsTotal = (order.order_products ?? []).reduce(
+    (total, item) => total + getOrderItemPricing(item).itemTotal,
+    0
+  );
+  const deliveryCharge = getDeliveryCharge(order);
+
+  return (
   <td
     colSpan={7}
     className="px-2 py-4 bg-gradient-to-br from-blue-50 to-indigo-50 sm:px-3 sm:py-6 md:px-6"
@@ -329,19 +348,30 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => (
 
           {/* Order Total */}
           <div className="pt-3 mt-3 border-t border-gray-200">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-900">
-                Order Total:
-              </span>
-              <span className="text-lg font-bold text-gray-900">
-                {formatCurrency(order.total_amount)}
-              </span>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-gray-600 sm:text-sm">
+                <span>Items Subtotal</span>
+                <span>{formatCurrency(itemsTotal)}</span>
+              </div>
+              <div className="flex items-center justify-between text-xs text-gray-600 sm:text-sm">
+                <span>Delivery Charge</span>
+                <span>{formatCurrency(deliveryCharge)}</span>
+              </div>
+              <div className="flex items-center justify-between pt-2 mt-2 border-t border-gray-200">
+                <span className="text-sm font-medium text-gray-900">
+                  Order Total:
+                </span>
+                <span className="text-lg font-bold text-gray-900">
+                  {formatCurrency(itemsTotal + deliveryCharge)}
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </td>
-);
+  );
+};
 
 export default OrderDetails;
