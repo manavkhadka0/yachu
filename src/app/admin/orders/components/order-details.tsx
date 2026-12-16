@@ -4,6 +4,26 @@ import Image from "next/image";
 import { TOrder } from "@/types/order";
 import { formatCurrency, formatDate } from "./utils";
 import { getImageUrl } from "@/utils/image";
+import { dashainUnitPrice } from "@/constants/offers";
+
+const getOrderItemPricing = (item: TOrder["order_products"][number]) => {
+  const slug = item.product.title
+    .toLowerCase()
+    .replace(/[()]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const offerUnitPrice = dashainUnitPrice(slug, item.quantity);
+  const unitPrice = offerUnitPrice ?? item.product.price;
+  const originalTotal = item.quantity * item.product.price;
+  const itemTotal = item.quantity * unitPrice;
+
+  return {
+    unitPrice,
+    itemTotal,
+    originalTotal,
+    discount: Math.max(0, originalTotal - itemTotal),
+  };
+};
 
 interface OrderDetailsProps {
   order: TOrder;
@@ -203,7 +223,10 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => (
                 : ""
             }`}
           >
-            {order.order_products?.map((item, idx) => (
+            {order.order_products?.map((item, idx) => {
+              const pricing = getOrderItemPricing(item);
+
+              return (
               <div
                 key={item.id || idx}
                 className="flex items-start gap-2 p-2 transition-shadow duration-200 border border-gray-200 rounded-lg sm:gap-3 sm:p-3 lg:gap-4 lg:p-4 bg-gray-50 hover:shadow-md"
@@ -248,20 +271,31 @@ const OrderDetails: React.FC<OrderDetailsProps> = ({ order }) => (
                         Qty: {item.quantity}
                       </span>
                       <span className="text-xs font-medium text-gray-900 sm:text-sm">
-                        {item.quantity} × {formatCurrency(item.product.price)}
+                        {item.quantity} × {formatCurrency(pricing.unitPrice)}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between pt-1 border-t border-gray-200">
                       <span className="text-xs text-gray-500">Item Total</span>
-                      <span className="text-xs font-semibold text-gray-600 sm:text-sm">
-                        {formatCurrency(item.quantity * item.product.price)}
+                      <span className="flex flex-col items-end text-xs font-semibold text-gray-600 sm:text-sm">
+                        <span>{formatCurrency(pricing.itemTotal)}</span>
+                        {pricing.discount > 0 && (
+                          <>
+                            <span className="text-xs font-normal text-gray-400 line-through">
+                              {formatCurrency(pricing.originalTotal)}
+                            </span>
+                            <span className="text-xs font-medium text-emerald-700">
+                              Saved {formatCurrency(pricing.discount)}
+                            </span>
+                          </>
+                        )}
                       </span>
                     </div>
                   </div>
                 </div>
               </div>
-            )) || (
+              );
+            }) || (
               <div className="flex items-center justify-center py-6 text-gray-500 sm:py-8">
                 <div className="text-center">
                   <svg
