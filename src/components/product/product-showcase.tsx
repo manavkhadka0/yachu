@@ -21,6 +21,9 @@ const allowedSlugsOrder = [
   "yachu-shampoo-300-ml",
   "sachet-oil-90-ml",
   "sachet-shampoo",
+  "yachu-body-lotion",
+  "yachu-brightning-cream",
+  "yachu-facewash",
 ];
 
 const gridClass = "grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4 lg:gap-8";
