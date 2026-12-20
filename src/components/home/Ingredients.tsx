@@ -62,7 +62,12 @@ const Ingredients = ({ embedded = false }: { embedded?: boolean }) => {
       className={embedded ? "relative my-10 overflow-hidden rounded-2xl bg-card py-10 md:py-14" : "relative overflow-hidden bg-card py-20 md:py-28"}
     >
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading eyebrow="Born of the earth" title="33 herbs from Nepal" size={embedded ? "sm" : "default"} />
+        <SectionHeading
+          eyebrow="Born of the earth"
+          title="Inside the 33 Natural Ingredients in Yachu Hair Oil"
+          description="Every bottle blends 33 Nepali herbs and botanicals chosen for hair fall control, dandruff relief, and scalp health."
+          size={embedded ? "sm" : "default"}
+        />
 
         <div
           aria-hidden="true"
@@ -157,30 +162,49 @@ const Ingredients = ({ embedded = false }: { embedded?: boolean }) => {
         </div>
 
         {/* Full list */}
-        <div className="mx-auto mt-16 max-w-5xl md:text-center">
-          <h3 className="mb-8 font-display text-2xl text-forest md:text-3xl">
-            Yachu Hair Oil - Ingredients
+        <div className="mx-auto mt-16 max-w-6xl">
+          <h3 className="mb-3 font-display text-2xl text-forest md:text-center md:text-3xl">
+            All 33 Natural Ingredients &amp; Scalp Benefits
           </h3>
-          <ul className={embedded ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "flex flex-wrap gap-2.5 md:justify-center md:gap-3"}>
-            {INGREDIENTS.map((ing) => (
+          <p className="mx-auto mb-8 max-w-2xl text-sm text-foreground/70 md:text-center md:text-base">
+            Complete breakdown of the 33 herbs and oils in Yachu Hair Oil and
+            how each supports hair fall control, dandruff relief, and new hair
+            growth.
+          </p>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {INGREDIENTS.map((ing, index) => (
               <li
                 key={ing.en}
-                className={embedded ? "flex min-w-0 items-center gap-3 rounded-xl border border-forest/10 bg-white p-4" : "flex items-center gap-2 rounded-full border border-forest/10 bg-white px-3.5 py-2 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-md"}
+                className="flex min-w-0 items-start gap-3 rounded-2xl border border-forest/10 bg-white p-4 shadow-sm transition-all duration-300 hover:border-gold hover:shadow-md"
               >
-                {ing.emoji && <Image
-                  src={ing.emoji}
-                  alt=""
-                  width={48}
-                  height={48}
-                  className={embedded ? "h-12 w-12 shrink-0 object-contain" : "h-5 w-5 object-contain"}
-                />}
-                <div className={embedded ? "min-w-0" : "contents"}>
-                <span className={embedded ? "block text-base font-medium text-forest" : "text-sm font-medium text-forest md:text-base"}>
-                  {ing.en}
-                </span>
-                <span lang="ne" className={embedded ? "mt-1 block font-devanagari text-sm text-forest/70" : "font-devanagari text-xs text-forest/70 md:text-sm"}>
-                  ({ing.np})
-                </span>
+                {ing.emoji ? (
+                  <Image
+                    src={ing.emoji}
+                    alt={`${ing.en} (${ing.np}) — ${ing.benefit}`}
+                    width={48}
+                    height={48}
+                    className="h-11 w-11 shrink-0 object-contain"
+                  />
+                ) : (
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest/10 text-xs font-bold text-forest">
+                    {index + 1}
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="text-sm font-semibold text-forest md:text-base">
+                      {index + 1}. {ing.en}
+                    </span>
+                    <span
+                      lang="ne"
+                      className="font-devanagari text-xs text-forest/70 md:text-sm"
+                    >
+                      ({ing.np})
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-foreground/70 md:text-sm">
+                    {ing.benefit}
+                  </p>
                 </div>
               </li>
             ))}

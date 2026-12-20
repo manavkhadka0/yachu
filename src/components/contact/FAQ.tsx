@@ -4,8 +4,10 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { FAQs } from "@/types/faqs";
+import { SEO_FAQS } from "@/constants/faqs";
 
 const FAQ_LIST: FAQs = [
+  ...SEO_FAQS,
   {
     id: 5,
     question: "How do I order, and how do I pay?",
@@ -51,12 +53,30 @@ const FAQ_LIST: FAQs = [
   },
 ];
 
-const FAQ = ({ limit }: { limit?: number }) => {
+const FAQ = ({
+  limit,
+  includeSchema = true,
+}: {
+  limit?: number;
+  includeSchema?: boolean;
+}) => {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <div className="w-full space-y-3 text-left">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ_LIST.slice(0, limit).map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }} />
+      {includeSchema && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQ_LIST.slice(0, limit).map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          }}
+        />
+      )}
       {FAQ_LIST.slice(0, limit).map(({ question, answer }, index) => {
         const isOpen = open === index;
         return (

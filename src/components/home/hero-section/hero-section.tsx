@@ -37,17 +37,18 @@ const HeroSection = ({ onOrder }: HeroSectionProps) => {
         {/* Left content */}
         <div className="relative z-10">
           <h1
-            className="animate-fade-up text-5xl font-bold leading-[1.05] text-forest md:text-6xl lg:text-7xl"
+            className="animate-fade-up text-[1.75rem] font-bold leading-[1.15] text-forest sm:text-4xl md:text-[2.625rem]"
             style={{ animationDelay: "0.1s" }}
           >
-            Yachu Hair Oil
+            Yachu Hair Oil Nepal: 33 Natural Ingredients for Hair Fall, Dandruff
+            &amp; Growth
           </h1>
           <p
-            className="mt-5 max-w-md animate-fade-up text-lg font-medium text-forest md:text-xl"
+            className="mt-5 max-w-lg animate-fade-up text-base font-medium text-forest/85 md:text-lg"
             style={{ animationDelay: "0.2s" }}
           >
-            For dandruff, hair fall and baldness. Crafted in Nepal with 33
-            natural ingredients.
+            Hair oil made in Nepal with 33 natural ingredients — formulated for
+            hair fall control, dandruff relief, and new hair growth.
           </p>
 
           {/* Pack picker */}
@@ -117,7 +118,7 @@ const HeroSection = ({ onOrder }: HeroSectionProps) => {
           <div className="relative mx-auto max-w-sm lg:max-w-xl">
             <Image
               src="/hero.png"
-              alt="Yachu Hair Oil"
+              alt="Yachu Hair Oil Nepal bottle made with 33 natural ingredients for hair fall, dandruff and hair growth"
               width={695}
               height={687}
               priority

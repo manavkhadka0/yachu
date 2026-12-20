@@ -35,8 +35,8 @@ const YachuHairOilHowToUse: React.FC = () => {
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="A simple ritual"
-          title="How to use Yachu Hair Oil"
-          description="Five mindful steps. Twice a week. That's the whole secret."
+          title="How to Use Yachu Hair Oil: 5-Step Twice-Weekly Ritual"
+          description="Apply twice a week using 10–15 ml for men or 20–25 ml for women, massage for 15 minutes, wait 2–4 hours, and rinse with a mild shampoo."
         />
 
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">

@@ -77,14 +77,14 @@ function TestimonialCard({
         <div className="grid aspect-[4/3] grid-cols-2">
           <ImageSlot
             src={t.before}
-            alt={`${t.name} before`}
+            alt={`Verified Yachu Hair Oil customer ${t.name} before photo`}
             label="Before"
             side="before"
             compact
           />
           <ImageSlot
             src={t.after}
-            alt={`${t.name} after`}
+            alt={`Verified Yachu Hair Oil customer ${t.name} after photo showing hair growth results`}
             label="After"
             side="after"
             compact
@@ -107,13 +107,13 @@ function TestimonialCard({
       <div className="grid aspect-square grid-cols-2">
         <ImageSlot
           src={t.before}
-          alt={`${t.name} before`}
+          alt={`Verified Yachu Hair Oil customer ${t.name} before photo`}
           label="Before"
           side="before"
         />
         <ImageSlot
           src={t.after}
-          alt={`${t.name} after`}
+          alt={`Verified Yachu Hair Oil customer ${t.name} after photo showing hair growth results`}
           label="After"
           side="after"
         />
@@ -170,11 +170,15 @@ const BeforeAfter = ({ onOrder, variant = "default" }: BeforeAfterProps) => {
       >
         <SectionHeading
           eyebrow={compact ? undefined : "Real scalps, real time"}
-          title="Before & after"
+          title={
+            compact
+              ? "Before & after"
+              : "Real Yachu Hair Oil Reviews & Before/After Photos"
+          }
           description={
             compact
               ? undefined
-              : "No filters, no edits. Photos shared by the Yachu community."
+              : "Verified customer reviews and before/after photos shared by the Yachu community across Nepal."
           }
           size={compact ? "sm" : "default"}
           className={compact ? "mb-5 md:mb-6" : undefined}

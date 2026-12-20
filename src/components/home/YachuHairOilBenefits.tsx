@@ -138,6 +138,7 @@ const YachuHairOilBenefits = ({ onOrder }: BenefitsProps) => {
 
   return (
     <section
+      id="benefits"
       ref={sectionRef}
       className="relative overflow-hidden bg-white py-20 md:py-28"
     >
@@ -153,16 +154,17 @@ const YachuHairOilBenefits = ({ onOrder }: BenefitsProps) => {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={titleInView ? { opacity: 1, y: 0 } : {}}
-            className="mb-5 text-4xl text-forest md:text-6xl"
+            className="mx-auto mb-5 max-w-4xl text-3xl text-forest md:text-5xl"
           >
-            Benefits of Yachu Hair Oil
+            Why Yachu Hair Oil Works for Hair Fall, Dandruff &amp; Hair Growth
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={titleInView ? { opacity: 1, y: 0 } : {}}
-            className="text-lg leading-relaxed text-foreground/65"
+            className="mx-auto max-w-2xl text-lg leading-relaxed text-foreground/65"
           >
-            Discover the transformative power of 33 natural ingredients.
+            Made in Nepal with 33 natural ingredients, Yachu nourishes roots,
+            soothes flaky scalps, and supports stronger, thicker new hair.
           </motion.p>
         </div>
 
