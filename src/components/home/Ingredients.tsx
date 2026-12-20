@@ -164,12 +164,11 @@ const Ingredients = ({ embedded = false }: { embedded?: boolean }) => {
         {/* Full list */}
         <div className="mx-auto mt-16 max-w-6xl">
           <h3 className="mb-3 font-display text-2xl text-forest md:text-center md:text-3xl">
-            All 33 Natural Ingredients &amp; Scalp Benefits
+            All 33 Natural Ingredients
           </h3>
           <p className="mx-auto mb-8 max-w-2xl text-sm text-foreground/70 md:text-center md:text-base">
-            Complete breakdown of the 33 herbs and oils in Yachu Hair Oil and
-            how each supports hair fall control, dandruff relief, and new hair
-            growth.
+            A complete list of the herbs and botanicals blended into Yachu Hair
+            Oil.
           </p>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {INGREDIENTS.map((ing, index) => (
@@ -180,7 +179,7 @@ const Ingredients = ({ embedded = false }: { embedded?: boolean }) => {
                 {ing.emoji ? (
                   <Image
                     src={ing.emoji}
-                    alt={`${ing.en} (${ing.np}) — ${ing.benefit}`}
+                    alt={`${ing.en} (${ing.np}), an ingredient in Yachu Hair Oil`}
                     width={48}
                     height={48}
                     className="h-11 w-11 shrink-0 object-contain"
@@ -203,7 +202,7 @@ const Ingredients = ({ embedded = false }: { embedded?: boolean }) => {
                     </span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-foreground/70 md:text-sm">
-                    {ing.benefit}
+                    Part of Yachu’s blend of 33 natural ingredients.
                   </p>
                 </div>
               </li>
