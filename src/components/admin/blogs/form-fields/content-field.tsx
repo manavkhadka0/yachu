@@ -22,12 +22,12 @@ export function ContentField({ control }: ContentFieldProps) {
               value={field.value || ''}
               onChange={field.onChange}
               placeholder="Write your blog content here..."
-              height="300px"
+              height="480px"
               toolbar="advanced"
             />
           </FormControl>
           <FormDescription>
-            Write the main content of your blog post.
+            Format headings, lists, links, images, and tables from the toolbar. When your cursor is in a table, row and column controls appear.
           </FormDescription>
           <FormMessage />
         </FormItem>

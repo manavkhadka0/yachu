@@ -11,6 +11,7 @@ import TextAlign from "@tiptap/extension-text-align";
 import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
 import { TextStyle } from "@tiptap/extension-text-style";
+import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 
 import Color from "@tiptap/extension-color";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,10 @@ import {
   Undo,
   Redo,
   Loader2,
+  Table2,
+  Rows3,
+  Columns3,
+  Trash2,
 } from "lucide-react";
 
 // Predefined toolbar configurations
@@ -67,6 +72,7 @@ export const TOOLBAR_CONFIGS = {
     "color",
     "bulletList",
     "orderedList",
+    "table",
     "textAlign",
     "link",
     "image",
@@ -82,6 +88,7 @@ export const TOOLBAR_CONFIGS = {
     "color",
     "bulletList",
     "orderedList",
+    "table",
     "textAlign",
     "link",
     "image",
@@ -188,6 +195,10 @@ const ReusableQuill = forwardRef<ReusableQuillRef, ReusableQuillProps>(
             class: "max-w-full h-auto rounded-lg",
           },
         }),
+        Table.configure({ resizable: true, allowTableNodeSelection: true }),
+        TableRow,
+        TableHeader,
+        TableCell,
         BubbleMenu.configure({
           element: document.createElement("div"),
         }),
@@ -208,8 +219,7 @@ const ReusableQuill = forwardRef<ReusableQuillRef, ReusableQuillProps>(
       },
       editorProps: {
         attributes: {
-          class:
-            "prose prose-sm sm:prose lg:prose-lg xl:prose-2xl mx-auto focus:outline-none",
+          class: "tiptap-editor focus:outline-none",
         },
       },
     });
@@ -496,6 +506,37 @@ const ReusableQuill = forwardRef<ReusableQuillRef, ReusableQuillProps>(
             >
               <ListOrdered className="h-4 w-4" />
             </ToolbarButton>
+          )}
+
+          {toolbarItems.includes("table") && (
+            <>
+              <span className="mx-1 h-7 w-px self-center bg-gray-200" aria-hidden="true" />
+              <ToolbarButton
+                onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+                title="Insert a 3 by 3 table"
+              >
+                <Table2 className="h-4 w-4" />
+              </ToolbarButton>
+              {editor.isActive("table") && (
+                <>
+                  <ToolbarButton onClick={() => editor.chain().focus().addRowAfter().run()} title="Add row below">
+                    <Rows3 className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => editor.chain().focus().addColumnAfter().run()} title="Add column after">
+                    <Columns3 className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => editor.chain().focus().deleteRow().run()} title="Delete current row">
+                    <Rows3 className="h-4 w-4 rotate-180" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => editor.chain().focus().deleteColumn().run()} title="Delete current column">
+                    <Columns3 className="h-4 w-4 rotate-180" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => editor.chain().focus().deleteTable().run()} title="Delete table">
+                    <Trash2 className="h-4 w-4" />
+                  </ToolbarButton>
+                </>
+              )}
+            </>
           )}
 
           {toolbarItems.includes("textAlign") && (

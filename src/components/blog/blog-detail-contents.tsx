@@ -109,7 +109,7 @@ const BlogDetailsContent = ({ slug }: BlogDetailsContentProps) => {
                 </div>
 
                 <div
-                  className="blog-content leading-10 text-foreground"
+                  className="blog-content text-foreground"
                   dangerouslySetInnerHTML={{ __html: sanitizedContent }}
                 />
                 <nav aria-label="Related products and guides" className="mt-10 rounded-2xl border border-border bg-card p-6">

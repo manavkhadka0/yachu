@@ -350,3 +350,233 @@
   list-style: disc;
   padding-left: 1.25rem;
 }
+
+/* Consistent spacing and responsive tables for CMS blog articles. */
+.blog-content {
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.blog-content > * + * {
+  margin-top: 1.25rem;
+}
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  color: var(--foreground);
+  line-height: 1.3;
+  font-weight: 600;
+  scroll-margin-top: 6rem;
+}
+.blog-content h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+.blog-content h3 {
+  margin-top: 1.75rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+}
+.blog-content p {
+  color: var(--muted-foreground);
+  line-height: 1.8;
+}
+.blog-content strong,
+.blog-content b {
+  color: var(--foreground);
+  font-weight: 650;
+}
+.blog-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.blog-content ul,
+.blog-content ol {
+  margin-block: 1rem;
+  padding-left: 1.5rem;
+}
+.blog-content ul {
+  list-style: disc;
+}
+.blog-content ol {
+  list-style: decimal;
+}
+.blog-content li {
+  padding-left: 0.2rem;
+  margin-block: 0.45rem;
+  line-height: 1.7;
+}
+.blog-content li::marker {
+  color: var(--primary);
+}
+.blog-content blockquote {
+  margin-block: 1.5rem;
+  border-left: 4px solid var(--primary);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: var(--muted);
+  padding: 1rem 1.25rem;
+  color: var(--muted-foreground);
+}
+.blog-content figure {
+  margin-block: 1.5rem;
+}
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.blog-content figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.blog-content hr {
+  margin-block: 2rem;
+  border-color: var(--border);
+}
+.blog-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-block: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  border-spacing: 0;
+  background: var(--card);
+  font-size: 0.925rem;
+  line-height: 1.6;
+  -webkit-overflow-scrolling: touch;
+}
+.blog-content thead {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.blog-content th,
+.blog-content td {
+  min-width: 9rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.blog-content th {
+  font-weight: 650;
+}
+.blog-content td {
+  color: var(--muted-foreground);
+}
+.blog-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+.blog-content tbody tr:nth-child(even) {
+  background: color-mix(in oklch, var(--muted) 45%, transparent);
+}
+.blog-content caption {
+  padding: 0.75rem 1rem;
+  color: var(--muted-foreground);
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+/* TipTap editor typography and table controls on blog create/edit forms. */
+.tiptap-editor {
+  min-height: 100%;
+  padding: 0.75rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+.tiptap-editor > * + * {
+  margin-top: 1rem;
+}
+.tiptap-editor h1,
+.tiptap-editor h2,
+.tiptap-editor h3,
+.tiptap-editor h4,
+.tiptap-editor h5,
+.tiptap-editor h6 {
+  margin-top: 1.25rem;
+  color: var(--foreground);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.tiptap-editor h1 { font-size: 1.8rem; }
+.tiptap-editor h2 { font-size: 1.55rem; }
+.tiptap-editor h3 { font-size: 1.3rem; }
+.tiptap-editor p { color: var(--muted-foreground); }
+.tiptap-editor ul,
+.tiptap-editor ol {
+  padding-left: 1.5rem;
+}
+.tiptap-editor ul { list-style: disc; }
+.tiptap-editor ol { list-style: decimal; }
+.tiptap-editor li { margin-block: 0.35rem; }
+.tiptap-editor blockquote {
+  border-left: 4px solid var(--primary);
+  background: var(--muted);
+  padding: 0.75rem 1rem;
+  color: var(--muted-foreground);
+}
+.tiptap-editor a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.tiptap-editor img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.tiptap-editor table {
+  width: 100%;
+  min-width: 36rem;
+  border: 1px solid var(--border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--card);
+}
+.tiptap-editor th,
+.tiptap-editor td {
+  min-width: 8rem;
+  padding: 0.65rem 0.8rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.tiptap-editor th {
+  background: var(--muted);
+  font-weight: 650;
+}
+.tiptap-editor tr:last-child td { border-bottom: 0; }
+.tiptap-editor th:last-child,
+.tiptap-editor td:last-child { border-right: 0; }
+.tiptap-editor .selectedCell::after {
+  background: color-mix(in oklch, var(--primary) 16%, transparent);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+.tiptap-editor .selectedCell { position: relative; }
+
+@media (max-width: 640px) {
+  .blog-content {
+    font-size: 0.975rem;
+  }
+  .blog-content table {
+    font-size: 0.875rem;
+  }
+  .blog-content th,
+  .blog-content td {
+    min-width: 8.5rem;
+    padding: 0.7rem 0.8rem;
+  }
+}
