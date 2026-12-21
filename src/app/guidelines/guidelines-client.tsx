@@ -747,6 +747,64 @@ export default function GuidelinesClient() {
           </div>
 
           {/* 60 / 30 / 10 Balance */}
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                name: "White",
+                description:
+                  "Neutral. Clean canvas for pure white posts and high-contrast text on green.",
+                bgClass: "bg-white text-[#143614] border border-[#143614]/15",
+                darkText: true,
+                codes: [
+                  { label: "HEX", value: "#FFFFFF" },
+                  { label: "RGB", value: "255 255 255" },
+                  { label: "CMYK", value: "0 0 0 0" },
+                ],
+              },
+              {
+                name: "Black",
+                description:
+                  "Neutral. Used sparingly for contrast, shadows, and deep neutral accents.",
+                bgClass: "bg-[#000000] text-[#FCF8EE]",
+                darkText: false,
+                codes: [
+                  { label: "HEX", value: "#000000" },
+                  { label: "RGB", value: "0 0 0" },
+                  { label: "CMYK", value: "0 0 0 100" },
+                ],
+              },
+            ].map((color) => (
+              <div
+                key={color.name}
+                className={`flex flex-col justify-between rounded-2xl p-8 ${color.bgClass}`}
+              >
+                <div>
+                  <h3 className="font-display text-3xl font-normal">
+                    {color.name}
+                  </h3>
+                  <p
+                    className={`mt-3 text-sm leading-relaxed ${
+                      color.darkText ? "text-[#143614]/85" : "text-[#FCF8EE]/90"
+                    }`}
+                  >
+                    {color.description}
+                  </p>
+                </div>
+
+                <div className="mt-8 space-y-1">
+                  {color.codes.map((code) => (
+                    <CopyChip
+                      key={`${color.name}-${code.label}`}
+                      label={code.label}
+                      value={code.value}
+                      darkText={color.darkText}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
           <div className="mt-12 rounded-3xl border border-[#143614]/10 bg-white p-7 md:p-9">
             <h3 className="font-display text-2xl font-bold text-[#143614]">
               Color Balance (60 / 30 / 10)
