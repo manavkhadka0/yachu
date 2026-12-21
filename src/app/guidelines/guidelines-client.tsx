@@ -6,6 +6,7 @@ import { Check, Copy, Download, FileText, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import SectionHeading from "@/components/home/SectionHeading";
 import BannerMakerDialog from "./banner-maker-dialog";
+import ButtonMakerDialog from "./button-maker-dialog";
 
 interface ColorCode {
   label: string;
@@ -1061,12 +1062,19 @@ export default function GuidelinesClient() {
             description="Official transparent PNGs from the Yachu Brand Kit for social posts, stories, reels, and banners."
           />
 
-          <h3 className="mb-4 font-display text-xl font-bold text-[#143614]">
-            Action Buttons
-          </h3>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <h3 className="font-display text-xl font-bold text-[#143614]">
+              Action Buttons
+            </h3>
+            <ButtonMakerDialog />
+          </div>
           <div className="grid gap-5 sm:grid-cols-3">
             {BUTTON_ASSETS.map((item) => (
-              <DownloadableAssetCard key={item.src} item={item} />
+              <DownloadableAssetCard
+                key={item.src}
+                item={item}
+                downloadable={false}
+              />
             ))}
           </div>
 
