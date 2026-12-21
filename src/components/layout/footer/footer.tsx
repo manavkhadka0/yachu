@@ -51,6 +51,7 @@ const SUPPORT_LINKS = [
   { name: "Refund Policy", href: "/refund-policy" },
   { name: "Shipping Policy", href: "/shipping-policy" },
   { name: "Terms of Service", href: "/terms" },
+  { name: "Brand Guidelines", href: "/guidelines" },
 ];
 
 const FOOTER_LOCATION_LINKS = [
