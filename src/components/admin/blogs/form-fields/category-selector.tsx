@@ -32,42 +32,39 @@ export function CategorySelector({
   label = "Category",
 }: CategorySelectorProps) {
   return (
-    <Card className="border-0 shadow-none bg-white rounded-xl p-2">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-lg font-semibold">{label}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <FormField
-          control={control}
-          name={name}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Category</FormLabel>
-              <Select
-                onValueChange={(value) => field.onChange(value)}
-                value={typeof field.value === "string" ? field.value : ""}
-              >
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select category" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {categories.map((category) => (
-                    <SelectItem
-                      key={category.category_name}
-                      value={category.category_name}
-                    >
-                      {category.category_name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-      </CardContent>
-    </Card>
+    <div className="rounded-xl border border-gray-200/80 bg-white p-4 space-y-3 text-left">
+      <FormField
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <FormItem className="text-left">
+            <FormLabel className="text-sm font-semibold text-gray-900">
+              {label}
+            </FormLabel>
+            <Select
+              onValueChange={(value) => field.onChange(value)}
+              value={typeof field.value === "string" ? field.value : ""}
+            >
+              <FormControl>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select category" />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {categories.map((category) => (
+                  <SelectItem
+                    key={category.category_name}
+                    value={category.category_name}
+                  >
+                    {category.category_name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
   );
 }

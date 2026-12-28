@@ -91,69 +91,65 @@ export function TagSelector({
   };
 
   return (
-    <Card className="border-0 shadow-none bg-white rounded-xl p-2">
-      <CardHeader className="pb-4">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-lg font-semibold">{label}</CardTitle>
-          {onCreateTag && (
-            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-              <DialogTrigger asChild>
-                <Button variant="outline" size="sm">
-                  <Plus className="h-4 w-4 mr-1" />
-                  Create Tag
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Create New Tag</DialogTitle>
-                  <DialogDescription>
-                    Add a new tag to categorize your blog posts.
-                  </DialogDescription>
-                </DialogHeader>
-                <Form {...form}>
-                  <form
-                    onSubmit={form.handleSubmit(handleCreateTag)}
-                    className="space-y-4"
-                  >
-                    <FormField
-                      control={form.control}
-                      name="tag_name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Tag Name</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Enter tag name..." {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <div className="flex justify-end space-x-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => setIsDialogOpen(false)}
-                      >
-                        Cancel
-                      </Button>
-                      <Button type="submit" disabled={isCreating}>
-                        {isCreating ? "Creating..." : "Create Tag"}
-                      </Button>
-                    </div>
-                  </form>
-                </Form>
-              </DialogContent>
-            </Dialog>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <FormField
-          control={control}
-          name={name}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Select Tags</FormLabel>
+    <div className="rounded-xl border border-gray-200/80 bg-white p-4 space-y-3 text-left">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-semibold text-gray-900">{label}</span>
+        {onCreateTag && (
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm" className="h-8 text-xs">
+                <Plus className="h-3.5 w-3.5 mr-1" />
+                Create Tag
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Create New Tag</DialogTitle>
+                <DialogDescription>
+                  Add a new tag to categorize your blog posts.
+                </DialogDescription>
+              </DialogHeader>
+              <Form {...form}>
+                <form
+                  onSubmit={form.handleSubmit(handleCreateTag)}
+                  className="space-y-4"
+                >
+                  <FormField
+                    control={form.control}
+                    name="tag_name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Tag Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Enter tag name..." {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <div className="flex justify-end space-x-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setIsDialogOpen(false)}
+                    >
+                      Cancel
+                    </Button>
+                    <Button type="submit" disabled={isCreating}>
+                      {isCreating ? "Creating..." : "Create Tag"}
+                    </Button>
+                  </div>
+                </form>
+              </Form>
+            </DialogContent>
+          </Dialog>
+        )}
+      </div>
+      <FormField
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <FormItem className="space-y-2.5">
 
               {/* Search Input */}
               <div className="relative">
@@ -203,7 +199,7 @@ export function TagSelector({
               )}
 
               {/* Available Tags */}
-              <div className="max-h-60 overflow-y-auto space-y-2">
+              <div className="max-h-48 overflow-y-auto space-y-1.5">
                 {filteredTags.length > 0 ? (
                   filteredTags.map((tag) => (
                     <div key={tag.id} className="flex items-center space-x-2">
@@ -247,7 +243,6 @@ export function TagSelector({
             </FormItem>
           )}
         />
-      </CardContent>
-    </Card>
+    </div>
   );
 }

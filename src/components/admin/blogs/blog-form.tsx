@@ -187,9 +187,9 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
       blog_duration_to_read: values.blog_duration_to_read,
       thumbnail_image: values.thumbnail_image, // Keep as File object or null
       thumbnail_image_alt_description: values.thumbnail_image_alt_description,
-      category: values.category,
+      category: values.category || "",
       author: values.author,
-      tags: values.tags,
+      tags: values.tags || [],
       is_published: values.is_published ?? false,
       meta_title: values.meta_title || "",
       meta_description: values.meta_description || "",

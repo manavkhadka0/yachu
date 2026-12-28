@@ -39,9 +39,9 @@ export const blogFormSchema = z.object({
     .string()
     .min(1, "Alt description is required")
     .max(150, "Alt description must be less than 150 characters"),
-  category: z.string().min(1, "Category is required"),
+  category: z.string().optional().or(z.literal("")),
   author: z.number().min(1, "Author is required"),
-  tags: z.array(z.number()).min(1, "At least one tag is required"),
+  tags: z.array(z.number()).optional(),
   is_published: z.boolean(),
   meta_title: z
     .string()
