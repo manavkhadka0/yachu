@@ -204,6 +204,7 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
         await createBlogMutation.mutateAsync({
           blogData: transformedData as CreateBlogData,
         });
+        await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
         toast.success("Blog post created successfully!");
         router.push("/admin/blogs");
       } else if (mode === "edit" && initialData) {
@@ -211,6 +212,7 @@ export function BlogForm({ mode, initialData }: BlogFormProps) {
           slug: initialData.slug,
           blogData: transformedData as UpdateBlogData,
         });
+        await fetch("/api/revalidate", { method: "POST" }).catch(() => {});
         toast.success("Blog post updated successfully!");
         router.push("/admin/blogs");
       }
