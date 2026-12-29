@@ -48,7 +48,7 @@ const HeroSection = ({ onOrder }: HeroSectionProps) => {
             style={{ animationDelay: "0.2s" }}
           >
             Hair oil made in Nepal with 33 natural ingredients — formulated for
-            hair fall control, dandruff relief, and new hair growth.
+            hair fall control, dandruff relief, and support new hair growth.
           </p>
 
           {/* Pack picker */}

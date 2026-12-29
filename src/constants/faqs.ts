@@ -11,7 +11,7 @@ export const SEO_FAQS: FAQs = [
     id: 102,
     question: "What are the main benefits of Yachu Hair Oil?",
     answer:
-      "Made in Nepal with 33 natural ingredients, Yachu Hair Oil is formulated to control hair fall, reduce dandruff, and support new hair growth. It is trusted by more than 50,000 customers.",
+      "Made in Nepal with 33 natural ingredients, Yachu Hair Oil is formulated to control hair fall, reduce dandruff, and support support new hair growth. It is trusted by more than 50,000 customers.",
   },
   {
     id: 103,

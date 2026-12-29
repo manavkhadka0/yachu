@@ -49,7 +49,7 @@ export default function Page() {
               "@id": `${SITE_URL}/#product`,
               name: "Yachu Hair Oil",
               description:
-                "Hair oil made in Nepal with 33 natural ingredients, best for hair fall control, dandruff, and new hair growth.",
+                "Hair oil made in Nepal with 33 natural ingredients, best for hair fall control, dandruff, and support new hair growth.",
               image: `${SITE_URL}/yachu-hair-oil-bottle.png`,
               brand: {
                 "@type": "Brand",
