@@ -49,6 +49,7 @@ const SUPPORT_LINKS = [
   { name: "Blog", href: "/blog" },
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Refund Policy", href: "/refund-policy" },
+  { name: "Return Policy", href: "/return-policy" },
   { name: "Shipping Policy", href: "/shipping-policy" },
   { name: "Terms of Service", href: "/terms" },
   { name: "Brand Guidelines", href: "/guidelines" },
